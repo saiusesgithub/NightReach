@@ -1,4 +1,4 @@
-"""Local HTTP adapter for the same event contract as direct Lambda invocation."""
+"""Local HTTP adapter for allocation and analysis events sent to the Lambda handler."""
 
 import argparse
 import json

@@ -8,7 +8,7 @@ from .scenario import Scenario
 from .solver import Plan, nearest_first, optimize
 
 
-def describe_plan(scenario: Scenario, plan: Plan) -> dict:
+def describe_plan(scenario: Scenario, plan: Plan, *, committed_spending: int | None = None) -> dict:
     by_zone: Counter[str] = Counter()
     by_shelter: Counter[str] = Counter()
     active_ids = {shelter.id for shelter in plan.active_shelters}
@@ -19,6 +19,7 @@ def describe_plan(scenario: Scenario, plan: Plan) -> dict:
     total_demand = sum(zone.demand for zone in scenario.zones)
     accommodated = plan.accommodated
     total_travel = plan.total_travel
+    spending = plan.spending if committed_spending is None else committed_spending
     zones = [
         {
             "zone_id": zone.id,
@@ -36,8 +37,8 @@ def describe_plan(scenario: Scenario, plan: Plan) -> dict:
         "coverage_pct": round(100 * accommodated / total_demand, 2) if total_demand else 100.0,
         "activated_shelters": list(plan.activated_shelters),
         "active_shelters": sorted(active_ids),
-        "spending": plan.spending,
-        "remaining_budget": scenario.budget - plan.spending,
+        "spending": spending,
+        "remaining_budget": scenario.budget - spending,
         "shelter_utilization": [
             {
                 "shelter_id": shelter.id,

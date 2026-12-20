@@ -86,7 +86,8 @@ def nearest_first(scenario: Scenario) -> Plan:
     return Plan(tuple(active), tuple(flows))
 
 
-def _allocate(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
+def allocate_fixed(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
+    """Allocate to a preselected set of operating shelters without opening facilities."""
     zones = sorted(scenario.zones, key=lambda zone: zone.id)
     source = 0
     first_shelter = len(zones) + 1
@@ -117,7 +118,7 @@ def _allocate(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
 def optimize(scenario: Scenario) -> Plan:
     """Return the best plan across all budget-feasible activation subsets."""
     existing, candidates = _facilities(scenario)
-    best = _allocate(scenario, existing)
+    best = allocate_fixed(scenario, existing)
 
     def objective(plan: Plan) -> tuple[int, int, int, int, tuple[str, ...]]:
         activated = plan.activated_shelters
@@ -129,7 +130,7 @@ def optimize(scenario: Scenario) -> Plan:
             if sum(shelter.activation_cost for shelter in subset) > scenario.budget:
                 continue
             active = tuple(sorted(existing + subset, key=lambda shelter: shelter.id))
-            plan = _allocate(scenario, active)
+            plan = allocate_fixed(scenario, active)
             score = objective(plan)
             if score < best_score:
                 best, best_score = plan, score

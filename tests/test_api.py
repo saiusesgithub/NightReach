@@ -89,3 +89,36 @@ def test_http_health(client):
     response = client.getresponse()
     assert response.status == 200
     assert json.loads(response.read()) == {"status": "ok"}
+
+
+def _without_analysis_timings(value):
+    if isinstance(value, list):
+        return [_without_analysis_timings(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _without_analysis_timings(item) for key, item in value.items()
+                if key != "solver_runtime_ms"}
+    return value
+
+
+@pytest.mark.parametrize("event", [
+    {"operation": "resilience", "overrides": {"closed_shelters": ["canal-hall"]}},
+    {"operation": "expansion", "additional_beds": 12, "overrides": {"budget": 0}},
+])
+def test_http_analysis_operations_match_direct_lambda_invocation(client, event):
+    status, result = post(client, event)
+    assert status == 200
+    assert result["operation"] == event["operation"]
+    assert _without_analysis_timings(result) == _without_analysis_timings(lambda_handler(event, None))
+
+
+@pytest.mark.parametrize("event", [
+    {"operation": "unknown"},
+    {"operation": "expansion", "additional_beds": -1},
+    {"operation": "expansion", "additional_beds": 1.5},
+    {"operation": "expansion", "additional_beds": False},
+    {"operation": "resilience", "additional_beds": 3},
+])
+def test_http_rejects_invalid_analysis_events(client, event):
+    status, result = post(client, event)
+    assert status == 400
+    assert result["error"]
