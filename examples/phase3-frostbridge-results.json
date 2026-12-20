@@ -1,0 +1,592 @@
+{
+  "synthetic": true,
+  "scenario": "Frostbridge",
+  "total_demand": 713,
+  "normal": {
+    "accommodated_demand": 610,
+    "unmet_demand": 103,
+    "coverage_pct": 85.55,
+    "average_travel_m": 826.56,
+    "total_travel_person_m": 504200,
+    "active_shelters": [
+      "birch-school",
+      "canal-hall",
+      "east-library",
+      "ferry-depot",
+      "mill-school",
+      "northbank-center",
+      "station-warehouse"
+    ]
+  },
+  "resilience": {
+    "scenarios_evaluated": 7,
+    "most_consequential_shelter_id": "mill-school",
+    "worst_case_accommodated_demand": 495,
+    "worst_case_coverage_pct": 69.42,
+    "average_coverage_pct": 73.33,
+    "solver_runtime_ms": 23.801,
+    "ranked_failures": [
+      {
+        "shelter_id": "mill-school",
+        "shelter_name": "Mill School",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 115,
+        "coverage_loss_pp": 16.13,
+        "average_travel_change_m": -216.56,
+        "affected_zones": [
+          {
+            "zone_id": "mill-flats",
+            "normal_allocated": 91,
+            "disrupted_allocated": 15,
+            "additional_unmet_demand": 76
+          },
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 21,
+            "additional_unmet_demand": 29
+          },
+          {
+            "zone_id": "canal-works",
+            "normal_allocated": 86,
+            "disrupted_allocated": 76,
+            "additional_unmet_demand": 10
+          },
+          {
+            "zone_id": "east-market",
+            "normal_allocated": 77,
+            "disrupted_allocated": 77,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "ferry-quarter",
+            "normal_allocated": 55,
+            "disrupted_allocated": 55,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 58,
+            "additional_unmet_demand": 0
+          }
+        ],
+        "solver_runtime_ms": 0.677,
+        "disrupted": {
+          "accommodated_demand": 495,
+          "unmet_demand": 218,
+          "coverage_pct": 69.42,
+          "average_travel_m": 610.0,
+          "total_travel_person_m": 301950
+        }
+      },
+      {
+        "shelter_id": "station-warehouse",
+        "shelter_name": "Station Warehouse",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 110,
+        "coverage_loss_pp": 15.43,
+        "average_travel_change_m": -60.46,
+        "affected_zones": [
+          {
+            "zone_id": "alder-ridge",
+            "normal_allocated": 65,
+            "disrupted_allocated": 0,
+            "additional_unmet_demand": 65
+          },
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 21,
+            "additional_unmet_demand": 29
+          },
+          {
+            "zone_id": "station-row",
+            "normal_allocated": 66,
+            "disrupted_allocated": 50,
+            "additional_unmet_demand": 16
+          },
+          {
+            "zone_id": "canal-works",
+            "normal_allocated": 86,
+            "disrupted_allocated": 86,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "ferry-quarter",
+            "normal_allocated": 55,
+            "disrupted_allocated": 55,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 58,
+            "additional_unmet_demand": 0
+          }
+        ],
+        "solver_runtime_ms": 0.577,
+        "disrupted": {
+          "accommodated_demand": 500,
+          "unmet_demand": 213,
+          "coverage_pct": 70.13,
+          "average_travel_m": 766.1,
+          "total_travel_person_m": 383050
+        }
+      },
+      {
+        "shelter_id": "east-library",
+        "shelter_name": "East Library",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 92,
+        "coverage_loss_pp": 12.9,
+        "average_travel_change_m": -227.62,
+        "affected_zones": [
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 3,
+            "additional_unmet_demand": 47
+          },
+          {
+            "zone_id": "east-market",
+            "normal_allocated": 77,
+            "disrupted_allocated": 42,
+            "additional_unmet_demand": 35
+          },
+          {
+            "zone_id": "canal-works",
+            "normal_allocated": 86,
+            "disrupted_allocated": 76,
+            "additional_unmet_demand": 10
+          },
+          {
+            "zone_id": "ferry-quarter",
+            "normal_allocated": 55,
+            "disrupted_allocated": 55,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 58,
+            "additional_unmet_demand": 0
+          }
+        ],
+        "solver_runtime_ms": 0.601,
+        "disrupted": {
+          "accommodated_demand": 518,
+          "unmet_demand": 195,
+          "coverage_pct": 72.65,
+          "average_travel_m": 598.94,
+          "total_travel_person_m": 310250
+        }
+      },
+      {
+        "shelter_id": "birch-school",
+        "shelter_name": "Birch School",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 83,
+        "coverage_loss_pp": 11.64,
+        "average_travel_change_m": -23.71,
+        "affected_zones": [
+          {
+            "zone_id": "alder-ridge",
+            "normal_allocated": 65,
+            "disrupted_allocated": 11,
+            "additional_unmet_demand": 54
+          },
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 21,
+            "additional_unmet_demand": 29
+          },
+          {
+            "zone_id": "birch-row",
+            "normal_allocated": 62,
+            "disrupted_allocated": 62,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "canal-works",
+            "normal_allocated": 86,
+            "disrupted_allocated": 86,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "ferry-quarter",
+            "normal_allocated": 55,
+            "disrupted_allocated": 55,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 58,
+            "additional_unmet_demand": 0
+          }
+        ],
+        "solver_runtime_ms": 0.825,
+        "disrupted": {
+          "accommodated_demand": 527,
+          "unmet_demand": 186,
+          "coverage_pct": 73.91,
+          "average_travel_m": 802.85,
+          "total_travel_person_m": 423100
+        }
+      },
+      {
+        "shelter_id": "canal-hall",
+        "shelter_name": "Canal Hall",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 76,
+        "coverage_loss_pp": 10.66,
+        "average_travel_change_m": -48.28,
+        "affected_zones": [
+          {
+            "zone_id": "canal-works",
+            "normal_allocated": 86,
+            "disrupted_allocated": 39,
+            "additional_unmet_demand": 47
+          },
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 21,
+            "additional_unmet_demand": 29
+          },
+          {
+            "zone_id": "ferry-quarter",
+            "normal_allocated": 55,
+            "disrupted_allocated": 55,
+            "additional_unmet_demand": 0
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 58,
+            "additional_unmet_demand": 0
+          }
+        ],
+        "solver_runtime_ms": 0.643,
+        "disrupted": {
+          "accommodated_demand": 534,
+          "unmet_demand": 179,
+          "coverage_pct": 74.89,
+          "average_travel_m": 778.28,
+          "total_travel_person_m": 415600
+        }
+      },
+      {
+        "shelter_id": "ferry-depot",
+        "shelter_name": "Ferry Depot",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 73,
+        "coverage_loss_pp": 10.24,
+        "average_travel_change_m": -156.54,
+        "affected_zones": [
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 0,
+            "additional_unmet_demand": 50
+          },
+          {
+            "zone_id": "ferry-quarter",
+            "normal_allocated": 55,
+            "disrupted_allocated": 42,
+            "additional_unmet_demand": 13
+          },
+          {
+            "zone_id": "canal-works",
+            "normal_allocated": 86,
+            "disrupted_allocated": 76,
+            "additional_unmet_demand": 10
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 58,
+            "additional_unmet_demand": 0
+          }
+        ],
+        "solver_runtime_ms": 0.667,
+        "disrupted": {
+          "accommodated_demand": 537,
+          "unmet_demand": 176,
+          "coverage_pct": 75.32,
+          "average_travel_m": 670.02,
+          "total_travel_person_m": 359800
+        }
+      },
+      {
+        "shelter_id": "northbank-center",
+        "shelter_name": "Northbank Center",
+        "normal_accommodated_demand": 610,
+        "additional_unmet_demand": 61,
+        "coverage_loss_pp": 8.56,
+        "average_travel_change_m": -79.11,
+        "affected_zones": [
+          {
+            "zone_id": "cedar-heights",
+            "normal_allocated": 50,
+            "disrupted_allocated": 0,
+            "additional_unmet_demand": 50
+          },
+          {
+            "zone_id": "northbank",
+            "normal_allocated": 58,
+            "disrupted_allocated": 47,
+            "additional_unmet_demand": 11
+          }
+        ],
+        "solver_runtime_ms": 0.656,
+        "disrupted": {
+          "accommodated_demand": 549,
+          "unmet_demand": 164,
+          "coverage_pct": 77.0,
+          "average_travel_m": 747.45,
+          "total_travel_person_m": 410350
+        }
+      }
+    ]
+  },
+  "expansion": {
+    "additional_beds": 20,
+    "failure_shelter_ids": [
+      "birch-school",
+      "canal-hall",
+      "east-library",
+      "ferry-depot",
+      "mill-school",
+      "northbank-center",
+      "station-warehouse"
+    ],
+    "normal_worst_case_accommodated_demand": 495,
+    "normal_worst_case_coverage_pct": 69.42,
+    "recommended_shelter_ids": {
+      "normal": "northbank-center",
+      "resilience": "northbank-center"
+    },
+    "rankings": {
+      "normal": [
+        "northbank-center",
+        "station-warehouse",
+        "birch-school",
+        "canal-hall",
+        "ferry-depot",
+        "east-library",
+        "mill-school"
+      ],
+      "resilience": [
+        "northbank-center",
+        "birch-school",
+        "canal-hall",
+        "ferry-depot",
+        "east-library",
+        "station-warehouse",
+        "mill-school"
+      ]
+    },
+    "solver_runtime_ms": 48.556,
+    "options": [
+      {
+        "shelter_id": "northbank-center",
+        "shelter_name": "Northbank Center",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 30.9,
+        "total_travel_change_person_m": 36000,
+        "failure_accommodated_demand": {
+          "birch-school": 547,
+          "canal-hall": 554,
+          "east-library": 538,
+          "ferry-depot": 557,
+          "mill-school": 515,
+          "northbank-center": 549,
+          "station-warehouse": 520
+        },
+        "worst_case_accommodated_demand": 515,
+        "worst_case_coverage_pct": 72.23,
+        "worst_case_coverage_gain_pp": 2.81,
+        "solver_runtime_ms": 4.012,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 857.46,
+          "total_travel_person_m": 540200
+        }
+      },
+      {
+        "shelter_id": "station-warehouse",
+        "shelter_name": "Station Warehouse",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 59.07,
+        "total_travel_change_person_m": 53750,
+        "failure_accommodated_demand": {
+          "birch-school": 547,
+          "canal-hall": 554,
+          "east-library": 538,
+          "ferry-depot": 557,
+          "mill-school": 515,
+          "northbank-center": 569,
+          "station-warehouse": 500
+        },
+        "worst_case_accommodated_demand": 500,
+        "worst_case_coverage_pct": 70.13,
+        "worst_case_coverage_gain_pp": 0.7,
+        "solver_runtime_ms": 5.739,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 885.63,
+          "total_travel_person_m": 557950
+        }
+      },
+      {
+        "shelter_id": "birch-school",
+        "shelter_name": "Birch School",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 63.84,
+        "total_travel_change_person_m": 56750,
+        "failure_accommodated_demand": {
+          "birch-school": 527,
+          "canal-hall": 554,
+          "east-library": 538,
+          "ferry-depot": 557,
+          "mill-school": 515,
+          "northbank-center": 569,
+          "station-warehouse": 520
+        },
+        "worst_case_accommodated_demand": 515,
+        "worst_case_coverage_pct": 72.23,
+        "worst_case_coverage_gain_pp": 2.81,
+        "solver_runtime_ms": 4.431,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 890.4,
+          "total_travel_person_m": 560950
+        }
+      },
+      {
+        "shelter_id": "canal-hall",
+        "shelter_name": "Canal Hall",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 77.73,
+        "total_travel_change_person_m": 65500,
+        "failure_accommodated_demand": {
+          "birch-school": 547,
+          "canal-hall": 534,
+          "east-library": 538,
+          "ferry-depot": 557,
+          "mill-school": 515,
+          "northbank-center": 569,
+          "station-warehouse": 520
+        },
+        "worst_case_accommodated_demand": 515,
+        "worst_case_coverage_pct": 72.23,
+        "worst_case_coverage_gain_pp": 2.81,
+        "solver_runtime_ms": 4.417,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 904.29,
+          "total_travel_person_m": 569700
+        }
+      },
+      {
+        "shelter_id": "ferry-depot",
+        "shelter_name": "Ferry Depot",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 83.68,
+        "total_travel_change_person_m": 69250,
+        "failure_accommodated_demand": {
+          "birch-school": 547,
+          "canal-hall": 554,
+          "east-library": 538,
+          "ferry-depot": 537,
+          "mill-school": 515,
+          "northbank-center": 569,
+          "station-warehouse": 520
+        },
+        "worst_case_accommodated_demand": 515,
+        "worst_case_coverage_pct": 72.23,
+        "worst_case_coverage_gain_pp": 2.81,
+        "solver_runtime_ms": 4.075,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 910.24,
+          "total_travel_person_m": 573450
+        }
+      },
+      {
+        "shelter_id": "east-library",
+        "shelter_name": "East Library",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 147.17,
+        "total_travel_change_person_m": 109250,
+        "failure_accommodated_demand": {
+          "birch-school": 547,
+          "canal-hall": 554,
+          "east-library": 518,
+          "ferry-depot": 557,
+          "mill-school": 515,
+          "northbank-center": 569,
+          "station-warehouse": 520
+        },
+        "worst_case_accommodated_demand": 515,
+        "worst_case_coverage_pct": 72.23,
+        "worst_case_coverage_gain_pp": 2.81,
+        "solver_runtime_ms": 4.566,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 973.73,
+          "total_travel_person_m": 613450
+        }
+      },
+      {
+        "shelter_id": "mill-school",
+        "shelter_name": "Mill School",
+        "additional_accommodated_demand": 20,
+        "coverage_gain_pp": 2.81,
+        "average_travel_change_m": 212.25,
+        "total_travel_change_person_m": 150250,
+        "failure_accommodated_demand": {
+          "birch-school": 547,
+          "canal-hall": 554,
+          "east-library": 538,
+          "ferry-depot": 557,
+          "mill-school": 495,
+          "northbank-center": 569,
+          "station-warehouse": 520
+        },
+        "worst_case_accommodated_demand": 495,
+        "worst_case_coverage_pct": 69.42,
+        "worst_case_coverage_gain_pp": 0.0,
+        "solver_runtime_ms": 4.005,
+        "expanded": {
+          "accommodated_demand": 630,
+          "unmet_demand": 83,
+          "coverage_pct": 88.36,
+          "average_travel_m": 1038.81,
+          "total_travel_person_m": 654450
+        }
+      }
+    ]
+  }
+}
