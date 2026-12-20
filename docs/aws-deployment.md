@@ -36,6 +36,8 @@ aws logs tail /aws/lambda/nightreach-optimizer --profile ops-pilot --region ap-s
 
 The verifier compares full results with direct local solves after excluding runtime fields. The first HTTPS solve accommodated 563 people via nearest-first and 610 via optimization. Mill School's closure left 495 accommodated. Northbank Center ranked first for 20 extra beds under both objectives, with 630 accommodated normally and 515 in its worst closure. The first HTTPS solve took 725.7 ms round trip and the next took 250.4 ms. CloudWatch showed a 117.12 ms initialization on the first request and successful solve, resilience, and expansion invocations during the browser verification. These are measured synthetic runs. Network and cold-start times vary.
 
+In the network-design release verification, the default 20-unit study took 460 ms of Lambda solver time and the 24-unit study took 629 ms. Three warm requests using the maximum public budget, travel limit, and per-site and per-zone increases evaluated all 64 configurations and took 1.85–1.87 seconds of solver time each, within the existing five-second Lambda timeout.
+
 After the demonstration, remove the frontend first, then the optimizer:
 
 ```powershell

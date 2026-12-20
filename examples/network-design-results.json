@@ -1,0 +1,1178 @@
+{
+  "default": {
+    "operation": "network",
+    "synthetic": true,
+    "scenario": "Frostbridge",
+    "budget": 20,
+    "max_travel_distance_m": 2600,
+    "total_demand": 713,
+    "plans": {
+      "coverage_first": {
+        "normal_accommodated": 610,
+        "normal_coverage_pct": 85.55,
+        "worst_case_accommodated": 495,
+        "worst_case_coverage_pct": 69.42,
+        "activated_shelters": [
+          "ferry-depot",
+          "mill-school",
+          "station-warehouse"
+        ],
+        "active_shelters": [
+          "birch-school",
+          "canal-hall",
+          "east-library",
+          "ferry-depot",
+          "mill-school",
+          "northbank-center",
+          "station-warehouse"
+        ],
+        "spending": 19,
+        "critical_shelter_id": "mill-school",
+        "total_travel_person_m": 504200,
+        "average_travel_m": 826.56
+      },
+      "resilience_first": {
+        "normal_accommodated": 610,
+        "normal_coverage_pct": 85.55,
+        "worst_case_accommodated": 495,
+        "worst_case_coverage_pct": 69.42,
+        "activated_shelters": [
+          "ferry-depot",
+          "mill-school",
+          "station-warehouse"
+        ],
+        "active_shelters": [
+          "birch-school",
+          "canal-hall",
+          "east-library",
+          "ferry-depot",
+          "mill-school",
+          "northbank-center",
+          "station-warehouse"
+        ],
+        "spending": 19,
+        "critical_shelter_id": "mill-school",
+        "total_travel_person_m": 504200,
+        "average_travel_m": 826.56
+      }
+    },
+    "frontier": [
+      {
+        "budget": 0,
+        "coverage_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": null,
+          "normal_gain_pp": null,
+          "worst_case_gain_people": null,
+          "worst_case_gain_pp": null
+        },
+        "resilience_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": null,
+          "normal_gain_pp": null,
+          "worst_case_gain_people": null,
+          "worst_case_gain_pp": null
+        }
+      },
+      {
+        "budget": 2,
+        "coverage_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 4,
+        "coverage_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 6,
+        "coverage_first": {
+          "normal_accommodated": 422,
+          "normal_coverage_pct": 59.19,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 6,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 242000,
+          "average_travel_m": 573.46,
+          "normal_gain_people": 110,
+          "normal_gain_pp": 15.43,
+          "worst_case_gain_people": 92,
+          "worst_case_gain_pp": 12.9
+        },
+        "resilience_first": {
+          "normal_accommodated": 422,
+          "normal_coverage_pct": 59.19,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 6,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 242000,
+          "average_travel_m": 573.46,
+          "normal_gain_people": 110,
+          "normal_gain_pp": 15.43,
+          "worst_case_gain_people": 92,
+          "worst_case_gain_pp": 12.9
+        }
+      },
+      {
+        "budget": 8,
+        "coverage_first": {
+          "normal_accommodated": 427,
+          "normal_coverage_pct": 59.89,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "mill-school"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center"
+          ],
+          "spending": 8,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 245900,
+          "average_travel_m": 575.88,
+          "normal_gain_people": 5,
+          "normal_gain_pp": 0.7,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 427,
+          "normal_coverage_pct": 59.89,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "mill-school"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center"
+          ],
+          "spending": 8,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 245900,
+          "average_travel_m": 575.88,
+          "normal_gain_people": 5,
+          "normal_gain_pp": 0.7,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 10,
+        "coverage_first": {
+          "normal_accommodated": 427,
+          "normal_coverage_pct": 59.89,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "mill-school"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center"
+          ],
+          "spending": 8,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 245900,
+          "average_travel_m": 575.88,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 427,
+          "normal_coverage_pct": 59.89,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "mill-school"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center"
+          ],
+          "spending": 8,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 245900,
+          "average_travel_m": 575.88,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 12,
+        "coverage_first": {
+          "normal_accommodated": 495,
+          "normal_coverage_pct": 69.42,
+          "worst_case_accommodated": 385,
+          "worst_case_coverage_pct": 54.0,
+          "activated_shelters": [
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 11,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 301950,
+          "average_travel_m": 610.0,
+          "normal_gain_people": 68,
+          "normal_gain_pp": 9.54,
+          "worst_case_gain_people": 73,
+          "worst_case_gain_pp": 10.24
+        },
+        "resilience_first": {
+          "normal_accommodated": 495,
+          "normal_coverage_pct": 69.42,
+          "worst_case_accommodated": 385,
+          "worst_case_coverage_pct": 54.0,
+          "activated_shelters": [
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 11,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 301950,
+          "average_travel_m": 610.0,
+          "normal_gain_people": 68,
+          "normal_gain_pp": 9.54,
+          "worst_case_gain_people": 73,
+          "worst_case_gain_pp": 10.24
+        }
+      },
+      {
+        "budget": 14,
+        "coverage_first": {
+          "normal_accommodated": 537,
+          "normal_coverage_pct": 75.32,
+          "worst_case_accommodated": 422,
+          "worst_case_coverage_pct": 59.19,
+          "activated_shelters": [
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 14,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 359800,
+          "average_travel_m": 670.02,
+          "normal_gain_people": 42,
+          "normal_gain_pp": 5.89,
+          "worst_case_gain_people": 37,
+          "worst_case_gain_pp": 5.19
+        },
+        "resilience_first": {
+          "normal_accommodated": 537,
+          "normal_coverage_pct": 75.32,
+          "worst_case_accommodated": 422,
+          "worst_case_coverage_pct": 59.19,
+          "activated_shelters": [
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 14,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 359800,
+          "average_travel_m": 670.02,
+          "normal_gain_people": 42,
+          "normal_gain_pp": 5.89,
+          "worst_case_gain_people": 37,
+          "worst_case_gain_pp": 5.19
+        }
+      },
+      {
+        "budget": 16,
+        "coverage_first": {
+          "normal_accommodated": 537,
+          "normal_coverage_pct": 75.32,
+          "worst_case_accommodated": 422,
+          "worst_case_coverage_pct": 59.19,
+          "activated_shelters": [
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 14,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 359800,
+          "average_travel_m": 670.02,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 537,
+          "normal_coverage_pct": 75.32,
+          "worst_case_accommodated": 422,
+          "worst_case_coverage_pct": 59.19,
+          "activated_shelters": [
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 14,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 359800,
+          "average_travel_m": 670.02,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 18,
+        "coverage_first": {
+          "normal_accommodated": 583,
+          "normal_coverage_pct": 81.77,
+          "worst_case_accommodated": 473,
+          "worst_case_coverage_pct": 66.34,
+          "activated_shelters": [
+            "cedar-pavilion",
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "cedar-pavilion",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 18,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 433900,
+          "average_travel_m": 744.25,
+          "normal_gain_people": 46,
+          "normal_gain_pp": 6.45,
+          "worst_case_gain_people": 51,
+          "worst_case_gain_pp": 7.15
+        },
+        "resilience_first": {
+          "normal_accommodated": 583,
+          "normal_coverage_pct": 81.77,
+          "worst_case_accommodated": 473,
+          "worst_case_coverage_pct": 66.34,
+          "activated_shelters": [
+            "cedar-pavilion",
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "cedar-pavilion",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 18,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 433900,
+          "average_travel_m": 744.25,
+          "normal_gain_people": 46,
+          "normal_gain_pp": 6.45,
+          "worst_case_gain_people": 51,
+          "worst_case_gain_pp": 7.15
+        }
+      },
+      {
+        "budget": 20,
+        "coverage_first": {
+          "normal_accommodated": 610,
+          "normal_coverage_pct": 85.55,
+          "worst_case_accommodated": 495,
+          "worst_case_coverage_pct": 69.42,
+          "activated_shelters": [
+            "ferry-depot",
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ferry-depot",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 19,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 504200,
+          "average_travel_m": 826.56,
+          "normal_gain_people": 27,
+          "normal_gain_pp": 3.79,
+          "worst_case_gain_people": 22,
+          "worst_case_gain_pp": 3.09
+        },
+        "resilience_first": {
+          "normal_accommodated": 610,
+          "normal_coverage_pct": 85.55,
+          "worst_case_accommodated": 495,
+          "worst_case_coverage_pct": 69.42,
+          "activated_shelters": [
+            "ferry-depot",
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ferry-depot",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 19,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 504200,
+          "average_travel_m": 826.56,
+          "normal_gain_people": 27,
+          "normal_gain_pp": 3.79,
+          "worst_case_gain_people": 22,
+          "worst_case_gain_pp": 3.09
+        }
+      }
+    ],
+    "evaluated_configurations": 28,
+    "additional_failure_solves": 112,
+    "solver_runtime_ms": 39.045
+  },
+  "budget_what_if": {
+    "operation": "network",
+    "synthetic": true,
+    "scenario": "Frostbridge",
+    "budget": 24,
+    "max_travel_distance_m": 2600,
+    "total_demand": 713,
+    "plans": {
+      "coverage_first": {
+        "normal_accommodated": 635,
+        "normal_coverage_pct": 89.06,
+        "worst_case_accommodated": 520,
+        "worst_case_coverage_pct": 72.93,
+        "activated_shelters": [
+          "ironwood-armory",
+          "mill-school",
+          "station-warehouse"
+        ],
+        "active_shelters": [
+          "birch-school",
+          "canal-hall",
+          "east-library",
+          "ironwood-armory",
+          "mill-school",
+          "northbank-center",
+          "station-warehouse"
+        ],
+        "spending": 23,
+        "critical_shelter_id": "mill-school",
+        "total_travel_person_m": 511050,
+        "average_travel_m": 804.8
+      },
+      "resilience_first": {
+        "normal_accommodated": 632,
+        "normal_coverage_pct": 88.64,
+        "worst_case_accommodated": 528,
+        "worst_case_coverage_pct": 74.05,
+        "activated_shelters": [
+          "alder-gym",
+          "mill-school",
+          "station-warehouse"
+        ],
+        "active_shelters": [
+          "alder-gym",
+          "birch-school",
+          "canal-hall",
+          "east-library",
+          "mill-school",
+          "northbank-center",
+          "station-warehouse"
+        ],
+        "spending": 22,
+        "critical_shelter_id": "mill-school",
+        "total_travel_person_m": 612050,
+        "average_travel_m": 968.43
+      }
+    },
+    "frontier": [
+      {
+        "budget": 0,
+        "coverage_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": null,
+          "normal_gain_pp": null,
+          "worst_case_gain_people": null,
+          "worst_case_gain_pp": null
+        },
+        "resilience_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": null,
+          "normal_gain_pp": null,
+          "worst_case_gain_people": null,
+          "worst_case_gain_pp": null
+        }
+      },
+      {
+        "budget": 3,
+        "coverage_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 312,
+          "normal_coverage_pct": 43.76,
+          "worst_case_accommodated": 220,
+          "worst_case_coverage_pct": 30.86,
+          "activated_shelters": [],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center"
+          ],
+          "spending": 0,
+          "critical_shelter_id": "east-library",
+          "total_travel_person_m": 128100,
+          "average_travel_m": 410.58,
+          "normal_gain_people": 0,
+          "normal_gain_pp": 0.0,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 6,
+        "coverage_first": {
+          "normal_accommodated": 422,
+          "normal_coverage_pct": 59.19,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 6,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 242000,
+          "average_travel_m": 573.46,
+          "normal_gain_people": 110,
+          "normal_gain_pp": 15.43,
+          "worst_case_gain_people": 92,
+          "worst_case_gain_pp": 12.9
+        },
+        "resilience_first": {
+          "normal_accommodated": 422,
+          "normal_coverage_pct": 59.19,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 6,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 242000,
+          "average_travel_m": 573.46,
+          "normal_gain_people": 110,
+          "normal_gain_pp": 15.43,
+          "worst_case_gain_people": 92,
+          "worst_case_gain_pp": 12.9
+        }
+      },
+      {
+        "budget": 9,
+        "coverage_first": {
+          "normal_accommodated": 427,
+          "normal_coverage_pct": 59.89,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "mill-school"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center"
+          ],
+          "spending": 8,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 245900,
+          "average_travel_m": 575.88,
+          "normal_gain_people": 5,
+          "normal_gain_pp": 0.7,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        },
+        "resilience_first": {
+          "normal_accommodated": 427,
+          "normal_coverage_pct": 59.89,
+          "worst_case_accommodated": 312,
+          "worst_case_coverage_pct": 43.76,
+          "activated_shelters": [
+            "mill-school"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center"
+          ],
+          "spending": 8,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 245900,
+          "average_travel_m": 575.88,
+          "normal_gain_people": 5,
+          "normal_gain_pp": 0.7,
+          "worst_case_gain_people": 0,
+          "worst_case_gain_pp": 0.0
+        }
+      },
+      {
+        "budget": 12,
+        "coverage_first": {
+          "normal_accommodated": 495,
+          "normal_coverage_pct": 69.42,
+          "worst_case_accommodated": 385,
+          "worst_case_coverage_pct": 54.0,
+          "activated_shelters": [
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 11,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 301950,
+          "average_travel_m": 610.0,
+          "normal_gain_people": 68,
+          "normal_gain_pp": 9.54,
+          "worst_case_gain_people": 73,
+          "worst_case_gain_pp": 10.24
+        },
+        "resilience_first": {
+          "normal_accommodated": 495,
+          "normal_coverage_pct": 69.42,
+          "worst_case_accommodated": 385,
+          "worst_case_coverage_pct": 54.0,
+          "activated_shelters": [
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 11,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 301950,
+          "average_travel_m": 610.0,
+          "normal_gain_people": 68,
+          "normal_gain_pp": 9.54,
+          "worst_case_gain_people": 73,
+          "worst_case_gain_pp": 10.24
+        }
+      },
+      {
+        "budget": 15,
+        "coverage_first": {
+          "normal_accommodated": 537,
+          "normal_coverage_pct": 75.32,
+          "worst_case_accommodated": 422,
+          "worst_case_coverage_pct": 59.19,
+          "activated_shelters": [
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 14,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 359800,
+          "average_travel_m": 670.02,
+          "normal_gain_people": 42,
+          "normal_gain_pp": 5.89,
+          "worst_case_gain_people": 37,
+          "worst_case_gain_pp": 5.19
+        },
+        "resilience_first": {
+          "normal_accommodated": 537,
+          "normal_coverage_pct": 75.32,
+          "worst_case_accommodated": 422,
+          "worst_case_coverage_pct": 59.19,
+          "activated_shelters": [
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 14,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 359800,
+          "average_travel_m": 670.02,
+          "normal_gain_people": 42,
+          "normal_gain_pp": 5.89,
+          "worst_case_gain_people": 37,
+          "worst_case_gain_pp": 5.19
+        }
+      },
+      {
+        "budget": 18,
+        "coverage_first": {
+          "normal_accommodated": 583,
+          "normal_coverage_pct": 81.77,
+          "worst_case_accommodated": 473,
+          "worst_case_coverage_pct": 66.34,
+          "activated_shelters": [
+            "cedar-pavilion",
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "cedar-pavilion",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 18,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 433900,
+          "average_travel_m": 744.25,
+          "normal_gain_people": 46,
+          "normal_gain_pp": 6.45,
+          "worst_case_gain_people": 51,
+          "worst_case_gain_pp": 7.15
+        },
+        "resilience_first": {
+          "normal_accommodated": 583,
+          "normal_coverage_pct": 81.77,
+          "worst_case_accommodated": 473,
+          "worst_case_coverage_pct": 66.34,
+          "activated_shelters": [
+            "cedar-pavilion",
+            "ferry-depot",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "cedar-pavilion",
+            "east-library",
+            "ferry-depot",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 18,
+          "critical_shelter_id": "station-warehouse",
+          "total_travel_person_m": 433900,
+          "average_travel_m": 744.25,
+          "normal_gain_people": 46,
+          "normal_gain_pp": 6.45,
+          "worst_case_gain_people": 51,
+          "worst_case_gain_pp": 7.15
+        }
+      },
+      {
+        "budget": 21,
+        "coverage_first": {
+          "normal_accommodated": 625,
+          "normal_coverage_pct": 87.66,
+          "worst_case_accommodated": 510,
+          "worst_case_coverage_pct": 71.53,
+          "activated_shelters": [
+            "cedar-pavilion",
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "cedar-pavilion",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 21,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 431800,
+          "average_travel_m": 690.88,
+          "normal_gain_people": 42,
+          "normal_gain_pp": 5.89,
+          "worst_case_gain_people": 37,
+          "worst_case_gain_pp": 5.19
+        },
+        "resilience_first": {
+          "normal_accommodated": 625,
+          "normal_coverage_pct": 87.66,
+          "worst_case_accommodated": 510,
+          "worst_case_coverage_pct": 71.53,
+          "activated_shelters": [
+            "cedar-pavilion",
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "cedar-pavilion",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 21,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 431800,
+          "average_travel_m": 690.88,
+          "normal_gain_people": 42,
+          "normal_gain_pp": 5.89,
+          "worst_case_gain_people": 37,
+          "worst_case_gain_pp": 5.19
+        }
+      },
+      {
+        "budget": 24,
+        "coverage_first": {
+          "normal_accommodated": 635,
+          "normal_coverage_pct": 89.06,
+          "worst_case_accommodated": 520,
+          "worst_case_coverage_pct": 72.93,
+          "activated_shelters": [
+            "ironwood-armory",
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "ironwood-armory",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 23,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 511050,
+          "average_travel_m": 804.8,
+          "normal_gain_people": 10,
+          "normal_gain_pp": 1.4,
+          "worst_case_gain_people": 10,
+          "worst_case_gain_pp": 1.4
+        },
+        "resilience_first": {
+          "normal_accommodated": 632,
+          "normal_coverage_pct": 88.64,
+          "worst_case_accommodated": 528,
+          "worst_case_coverage_pct": 74.05,
+          "activated_shelters": [
+            "alder-gym",
+            "mill-school",
+            "station-warehouse"
+          ],
+          "active_shelters": [
+            "alder-gym",
+            "birch-school",
+            "canal-hall",
+            "east-library",
+            "mill-school",
+            "northbank-center",
+            "station-warehouse"
+          ],
+          "spending": 22,
+          "critical_shelter_id": "mill-school",
+          "total_travel_person_m": 612050,
+          "average_travel_m": 968.43,
+          "normal_gain_people": 7,
+          "normal_gain_pp": 0.98,
+          "worst_case_gain_people": 18,
+          "worst_case_gain_pp": 2.52
+        }
+      }
+    ],
+    "evaluated_configurations": 41,
+    "additional_failure_solves": 164,
+    "solver_runtime_ms": 66.99
+  }
+}

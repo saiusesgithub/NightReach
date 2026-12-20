@@ -13,8 +13,8 @@ When cold weather increases shelter demand, planners must choose which temporary
 ## Two-minute walkthrough
 
 1. **Allocation.** Switch between **Baseline** and **Optimized** to compare the same shelter budget and travel limit. Edit the budget or close a shelter, then run optimization again.
-2. **Resilience.** Select **Run resilience audit**, then select **Mill School** to see which zones lose coverage. [Resilience screenshot](docs/screenshots/resilience.png)
-3. **Capacity expansion.** Analyze **20 beds** and switch between normal and single-failure rankings. Both select **Northbank Center** in the default scenario. [Expansion screenshot](docs/screenshots/expansion.png)
+2. **Network design.** Compare objectives at the default budget of **20 units**, where both agree. Set the analysis budget to **24** and compare again. Resilience-first gives up three normal assignments to accommodate eight more people in the worst closure. Select **Critical closure** to inspect that plan, then choose a budget sample in the frontier. [Network design screenshot](docs/screenshots/network-design.png)
+3. **Resilience and capacity expansion.** Run the existing fixed-network closure audit, or analyze **20 beds**. Northbank Center leads both bed-placement rankings in the default scenario. [Resilience screenshot](docs/screenshots/resilience.png) · [Expansion screenshot](docs/screenshots/expansion.png)
 
 ## Frostbridge benchmark
 
@@ -25,13 +25,21 @@ When cold weather increases shelter demand, planners must choose which temporary
 
 The optimizer accommodates **47 more people** at the same cost. Average travel increases by **363.50 m**.
 
+| Initial network objective | Budget | Normal | Worst single closure | Spend | Normal average travel |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Both objectives | 20 | 610 | 495 | 19 | 826.56 m |
+| Coverage-first | 24 | 635 | 520 | 23 | 804.80 m |
+| Resilience-first | 24 | 632 | 528 | 22 | 968.43 m |
+
+The 24-unit run changes only the available budget. Coverage-first opens Ironwood Armory, Mill School, and Station Warehouse. Resilience-first substitutes Alder Gym for Ironwood Armory. [Computed budget frontier](examples/network-design-results.json)
+
 | Scenario | Accommodated | Coverage |
 | --- | ---: | ---: |
 | Mill School closes, the worst of seven single-site failures | 495 | 69.42% |
 | Add 20 beds at Northbank Center, normal operation | 630 | 88.36% |
 | Add 20 beds at Northbank Center, worst single-site failure | 515 | 72.23% |
 
-These results are reproducible from the bundled [scenario](nightreach/winter_city.json), [allocation output](examples/frostbridge-results.json), and [resilience and placement output](examples/phase3-frostbridge-results.json). The HTTPS optimizer matched the local solver for all three operations.
+These results are reproducible from the bundled [scenario](nightreach/winter_city.json), [allocation output](examples/frostbridge-results.json), and [resilience and placement output](examples/phase3-frostbridge-results.json). The HTTPS optimizer matched the local solver for allocation, resilience, expansion, and network design.
 
 ## Exact optimization
 
@@ -39,7 +47,7 @@ The baseline opens affordable candidates in descending beds-per-cost order, with
 
 The optimizer enumerates every budget-feasible subset of open temporary sites, including the empty subset. It keeps all open existing shelters in each configuration. For a fixed configuration, it solves **minimum-cost maximum-flow**. Source-to-zone arcs cap demand, shelter-to-sink arcs cap beds, and eligible zone-to-shelter arcs carry a per-person cost equal to travel distance. Bellman–Ford finds shortest augmenting paths on the residual network. Reverse arcs allow earlier assignments to change.
 
-The objective is lexicographic: **maximize accommodated demand, then minimize total person-meters**. Remaining ties favor lower activation spending, fewer temporary sites, then sorted shelter IDs. Resilience removes one operating site at a time from the optimized configuration and reallocates demand without reopening sites. Expansion tests the full bed bundle at each operating site and ranks it by normal coverage or worst-case coverage across the same failure set. [Algorithm details and API examples](docs/solver.md)
+Coverage-first ranks normal accommodation, then normal total person-meters. Resilience-first ranks worst-case accommodation across single closures first, then applies the coverage-first criteria. Both break remaining ties by lower spending, fewer openings, and sorted shelter IDs. The frontier reuses these configuration evaluations across at most 11 sampled budgets. The resilience audit keeps an already selected network fixed. Expansion ranks a full bed bundle at each operating site. [Algorithm details and API examples](docs/solver.md)
 
 ## AWS architecture
 

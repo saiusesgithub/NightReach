@@ -34,6 +34,18 @@ Each augmentation uses Bellman–Ford to find a shortest residual source-to-sink
 
 Compare plans lexicographically by largest accommodated demand, then smallest total person-meters, then lowest activation spending, then fewest candidate openings, then sorted candidate IDs. The optimizer considers the baseline's chosen subset, so its maximum coverage is at least as high as the baseline's. Coverage takes priority over travel, so average distance can rise when the optimizer accommodates additional people.
 
+### Resilience-first network design
+
+For every budget-feasible configuration, solve the normal allocation and then remove each operating site in turn. The failure score is the exact maximum number of people the remaining selected sites can accommodate. For ranking, these closure solves need only the maximum flow, so they use breadth-first residual augmentations without travel costs. The displayed critical-closure map is then solved again with travel costs. No replacement sites open in a failure scenario, and activation spending remains committed.
+
+Resilience-first ranks configurations by largest **minimum** accommodation across the single-site closures, then largest normal accommodation, smallest normal person-meters, lowest spending, fewest candidate openings, and sorted candidate IDs. A configuration with no operating sites scores zero accommodated and has no critical closure. Tied critical closures use shelter ID order.
+
+The budget frontier samples from zero to the analysis budget in at most 11 steps. Each point reranks the same precomputed configurations after removing those that cost more than the sampled budget. Normal allocations and identical surviving-site sets are reused within the request. The deltas compare with the previous sampled budget. Network design is limited to ten zones, ten shelters, and six candidates.
+
+At the default 20-unit budget, both objectives choose Ferry Depot, Mill School, and Station Warehouse. At 24 units, with Frostbridge's demand and travel limit unchanged, coverage-first accommodates 635 normally and 520 after its worst closure. Resilience-first accommodates 632 normally and 528 after its worst closure. [Recorded frontier and configuration metrics](../examples/network-design-results.json)
+
+This is deterministic optimization against a single operating-facility closure. It makes no guarantee about simultaneous closures, road disruptions, or changing demand.
+
 Enumeration grows exponentially with the number of candidates. Each Bellman–Ford pass costs up to O(VE) per augmentation, where V and E count network vertices and edges. The model treats beds and people as interchangeable units, allows a zone's demand to split, and uses fixed distances and capacities. It has no zone-level fairness objective.
 
 ## Output and recorded runs
@@ -74,6 +86,7 @@ The existing `POST /api/solve` gateway forwards these operations to the same URL
 | `solve` (default) | `{}` | Baseline and optimized plans |
 | `resilience` | `{"operation":"resilience"}` | Normal plan, ranked closure trials with disrupted plans and zone changes, aggregate coverage, solver timing |
 | `expansion` | `{"operation":"expansion","additional_beds":20}` | Normal plan, candidate plans and per-failure results, both rankings, solver timing |
+| `network` | `{"operation":"network","overrides":{"budget":24}}` | Both optimal configurations, their critical-closure maps, and the sampled budget frontier |
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/solve -Method Post -ContentType application/json -Body '{"operation":"resilience"}'
