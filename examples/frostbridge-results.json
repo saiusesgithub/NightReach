@@ -1,0 +1,534 @@
+{
+  "synthetic": true,
+  "scenario": "Frostbridge",
+  "budget": 20,
+  "max_travel_distance_m": 2600,
+  "baseline": {
+    "total_demand": 713,
+    "accommodated_demand": 563,
+    "unmet_demand": 150,
+    "coverage_pct": 78.96,
+    "activated_shelters": [
+      "ferry-depot",
+      "mill-school",
+      "station-warehouse"
+    ],
+    "active_shelters": [
+      "birch-school",
+      "canal-hall",
+      "east-library",
+      "ferry-depot",
+      "mill-school",
+      "northbank-center",
+      "station-warehouse"
+    ],
+    "spending": 19,
+    "remaining_budget": 1,
+    "shelter_utilization": [
+      {
+        "shelter_id": "alder-gym",
+        "capacity": 106,
+        "allocated": 0,
+        "utilization_pct": 0.0,
+        "candidate": true,
+        "closed": false,
+        "active": false
+      },
+      {
+        "shelter_id": "birch-school",
+        "capacity": 83,
+        "allocated": 83,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "canal-hall",
+        "capacity": 76,
+        "allocated": 76,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "cedar-pavilion",
+        "capacity": 88,
+        "allocated": 0,
+        "utilization_pct": 0.0,
+        "candidate": true,
+        "closed": false,
+        "active": false
+      },
+      {
+        "shelter_id": "east-library",
+        "capacity": 92,
+        "allocated": 87,
+        "utilization_pct": 94.57,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "ferry-depot",
+        "capacity": 73,
+        "allocated": 55,
+        "utilization_pct": 75.34,
+        "candidate": true,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "ironwood-armory",
+        "capacity": 98,
+        "allocated": 0,
+        "utilization_pct": 0.0,
+        "candidate": true,
+        "closed": false,
+        "active": false
+      },
+      {
+        "shelter_id": "mill-school",
+        "capacity": 115,
+        "allocated": 91,
+        "utilization_pct": 79.13,
+        "candidate": true,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "northbank-center",
+        "capacity": 61,
+        "allocated": 61,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "station-warehouse",
+        "capacity": 110,
+        "allocated": 110,
+        "utilization_pct": 100.0,
+        "candidate": true,
+        "closed": false,
+        "active": true
+      }
+    ],
+    "zones": [
+      {
+        "zone_id": "alder-ridge",
+        "demand": 76,
+        "allocated": 65,
+        "unmet_demand": 11
+      },
+      {
+        "zone_id": "birch-row",
+        "demand": 62,
+        "allocated": 62,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "canal-works",
+        "demand": 86,
+        "allocated": 86,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "cedar-heights",
+        "demand": 73,
+        "allocated": 3,
+        "unmet_demand": 70
+      },
+      {
+        "zone_id": "east-market",
+        "demand": 77,
+        "allocated": 77,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "ferry-quarter",
+        "demand": 55,
+        "allocated": 55,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "ironwood",
+        "demand": 69,
+        "allocated": 0,
+        "unmet_demand": 69
+      },
+      {
+        "zone_id": "mill-flats",
+        "demand": 91,
+        "allocated": 91,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "northbank",
+        "demand": 58,
+        "allocated": 58,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "station-row",
+        "demand": 66,
+        "allocated": 66,
+        "unmet_demand": 0
+      }
+    ],
+    "flows": [
+      {
+        "zone_id": "ferry-quarter",
+        "shelter_id": "ferry-depot",
+        "people": 55,
+        "distance_m": 100
+      },
+      {
+        "zone_id": "birch-row",
+        "shelter_id": "birch-school",
+        "people": 62,
+        "distance_m": 150
+      },
+      {
+        "zone_id": "east-market",
+        "shelter_id": "east-library",
+        "people": 77,
+        "distance_m": 150
+      },
+      {
+        "zone_id": "mill-flats",
+        "shelter_id": "mill-school",
+        "people": 91,
+        "distance_m": 200
+      },
+      {
+        "zone_id": "canal-works",
+        "shelter_id": "canal-hall",
+        "people": 76,
+        "distance_m": 250
+      },
+      {
+        "zone_id": "station-row",
+        "shelter_id": "station-warehouse",
+        "people": 66,
+        "distance_m": 300
+      },
+      {
+        "zone_id": "northbank",
+        "shelter_id": "northbank-center",
+        "people": 58,
+        "distance_m": 350
+      },
+      {
+        "zone_id": "cedar-heights",
+        "shelter_id": "northbank-center",
+        "people": 3,
+        "distance_m": 1800
+      },
+      {
+        "zone_id": "alder-ridge",
+        "shelter_id": "station-warehouse",
+        "people": 44,
+        "distance_m": 1900
+      },
+      {
+        "zone_id": "alder-ridge",
+        "shelter_id": "birch-school",
+        "people": 21,
+        "distance_m": 2050
+      },
+      {
+        "zone_id": "canal-works",
+        "shelter_id": "east-library",
+        "people": 10,
+        "distance_m": 2500
+      }
+    ],
+    "total_travel_person_m": 260700,
+    "average_travel_m": 463.06,
+    "max_travel_m": 2500,
+    "worst_served_zone": {
+      "zone_id": "cedar-heights",
+      "demand": 73,
+      "allocated": 3,
+      "unmet_demand": 70
+    }
+  },
+  "optimized": {
+    "total_demand": 713,
+    "accommodated_demand": 610,
+    "unmet_demand": 103,
+    "coverage_pct": 85.55,
+    "activated_shelters": [
+      "ferry-depot",
+      "mill-school",
+      "station-warehouse"
+    ],
+    "active_shelters": [
+      "birch-school",
+      "canal-hall",
+      "east-library",
+      "ferry-depot",
+      "mill-school",
+      "northbank-center",
+      "station-warehouse"
+    ],
+    "spending": 19,
+    "remaining_budget": 1,
+    "shelter_utilization": [
+      {
+        "shelter_id": "alder-gym",
+        "capacity": 106,
+        "allocated": 0,
+        "utilization_pct": 0.0,
+        "candidate": true,
+        "closed": false,
+        "active": false
+      },
+      {
+        "shelter_id": "birch-school",
+        "capacity": 83,
+        "allocated": 83,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "canal-hall",
+        "capacity": 76,
+        "allocated": 76,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "cedar-pavilion",
+        "capacity": 88,
+        "allocated": 0,
+        "utilization_pct": 0.0,
+        "candidate": true,
+        "closed": false,
+        "active": false
+      },
+      {
+        "shelter_id": "east-library",
+        "capacity": 92,
+        "allocated": 92,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "ferry-depot",
+        "capacity": 73,
+        "allocated": 73,
+        "utilization_pct": 100.0,
+        "candidate": true,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "ironwood-armory",
+        "capacity": 98,
+        "allocated": 0,
+        "utilization_pct": 0.0,
+        "candidate": true,
+        "closed": false,
+        "active": false
+      },
+      {
+        "shelter_id": "mill-school",
+        "capacity": 115,
+        "allocated": 115,
+        "utilization_pct": 100.0,
+        "candidate": true,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "northbank-center",
+        "capacity": 61,
+        "allocated": 61,
+        "utilization_pct": 100.0,
+        "candidate": false,
+        "closed": false,
+        "active": true
+      },
+      {
+        "shelter_id": "station-warehouse",
+        "capacity": 110,
+        "allocated": 110,
+        "utilization_pct": 100.0,
+        "candidate": true,
+        "closed": false,
+        "active": true
+      }
+    ],
+    "zones": [
+      {
+        "zone_id": "alder-ridge",
+        "demand": 76,
+        "allocated": 65,
+        "unmet_demand": 11
+      },
+      {
+        "zone_id": "birch-row",
+        "demand": 62,
+        "allocated": 62,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "canal-works",
+        "demand": 86,
+        "allocated": 86,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "cedar-heights",
+        "demand": 73,
+        "allocated": 50,
+        "unmet_demand": 23
+      },
+      {
+        "zone_id": "east-market",
+        "demand": 77,
+        "allocated": 77,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "ferry-quarter",
+        "demand": 55,
+        "allocated": 55,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "ironwood",
+        "demand": 69,
+        "allocated": 0,
+        "unmet_demand": 69
+      },
+      {
+        "zone_id": "mill-flats",
+        "demand": 91,
+        "allocated": 91,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "northbank",
+        "demand": 58,
+        "allocated": 58,
+        "unmet_demand": 0
+      },
+      {
+        "zone_id": "station-row",
+        "demand": 66,
+        "allocated": 66,
+        "unmet_demand": 0
+      }
+    ],
+    "flows": [
+      {
+        "zone_id": "alder-ridge",
+        "shelter_id": "birch-school",
+        "people": 21,
+        "distance_m": 2050
+      },
+      {
+        "zone_id": "alder-ridge",
+        "shelter_id": "station-warehouse",
+        "people": 44,
+        "distance_m": 1900
+      },
+      {
+        "zone_id": "birch-row",
+        "shelter_id": "birch-school",
+        "people": 62,
+        "distance_m": 150
+      },
+      {
+        "zone_id": "canal-works",
+        "shelter_id": "canal-hall",
+        "people": 76,
+        "distance_m": 250
+      },
+      {
+        "zone_id": "canal-works",
+        "shelter_id": "east-library",
+        "people": 10,
+        "distance_m": 2500
+      },
+      {
+        "zone_id": "cedar-heights",
+        "shelter_id": "northbank-center",
+        "people": 50,
+        "distance_m": 1800
+      },
+      {
+        "zone_id": "east-market",
+        "shelter_id": "east-library",
+        "people": 53,
+        "distance_m": 150
+      },
+      {
+        "zone_id": "east-market",
+        "shelter_id": "mill-school",
+        "people": 24,
+        "distance_m": 2200
+      },
+      {
+        "zone_id": "ferry-quarter",
+        "shelter_id": "east-library",
+        "people": 29,
+        "distance_m": 2100
+      },
+      {
+        "zone_id": "ferry-quarter",
+        "shelter_id": "ferry-depot",
+        "people": 26,
+        "distance_m": 100
+      },
+      {
+        "zone_id": "mill-flats",
+        "shelter_id": "mill-school",
+        "people": 91,
+        "distance_m": 200
+      },
+      {
+        "zone_id": "northbank",
+        "shelter_id": "ferry-depot",
+        "people": 47,
+        "distance_m": 1450
+      },
+      {
+        "zone_id": "northbank",
+        "shelter_id": "northbank-center",
+        "people": 11,
+        "distance_m": 350
+      },
+      {
+        "zone_id": "station-row",
+        "shelter_id": "station-warehouse",
+        "people": 66,
+        "distance_m": 300
+      }
+    ],
+    "total_travel_person_m": 504200,
+    "average_travel_m": 826.56,
+    "max_travel_m": 2500,
+    "worst_served_zone": {
+      "zone_id": "ironwood",
+      "demand": 69,
+      "allocated": 0,
+      "unmet_demand": 69
+    }
+  },
+  "solver_runtime_ms": {
+    "baseline": 0.186,
+    "optimized": 12.841
+  }
+}
