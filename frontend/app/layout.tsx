@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource-variable/manrope/wght.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
   title: "NightReach | Winter Shelter Resilience Engine",

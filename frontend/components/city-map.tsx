@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Crosshair, GitFork, Map, Type, X } from "lucide-react";
 import type { AffectedZone } from "@/lib/analysis";
 import { HyderabadMap } from "./hyderabad-map";
@@ -185,7 +186,7 @@ interface StudyMap {
   affectedZones?: AffectedZone[];
 }
 
-export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, maxTravelDistance }: {
+export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, maxTravelDistance, inspectorTarget }: {
   scenario: Scenario;
   plan?: Plan;
   strategy: Strategy;
@@ -193,6 +194,7 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
   stale: boolean;
   study?: StudyMap;
   maxTravelDistance?: number;
+  inspectorTarget?: HTMLElement | null;
 }) {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [hovered, setHovered] = useState<Selection | null>(null);
@@ -225,6 +227,13 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
       setSelected(null);
     }
   }
+  const inspector = focused && plan ? (
+    <MapInspector selection={focused} plan={plan} scenario={scenario}
+      travelLimit={maxTravelDistance ?? scenario.max_travel_distance_m}
+      onClear={() => { setHovered(null); setSelected(null); }} />
+  ) : (
+    <div className="map-instruction"><Crosshair size={14} /> Select a zone or shelter to inspect its assignments.</div>
+  );
 
   return (
     <section className="panel map-panel" aria-labelledby="map-title">
@@ -361,13 +370,7 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
         {study?.shelterId && <span><i className={`legend-impact ${study.shelterKind === "closure" ? "loss" : "gain"}`} />
           {study.shelterKind === "closure" ? "Tested shelter" : "Placement site"}</span>}
       </div>
-      {focused && plan ? (
-        <MapInspector selection={focused} plan={plan} scenario={scenario}
-          travelLimit={maxTravelDistance ?? scenario.max_travel_distance_m}
-          onClear={() => { setHovered(null); setSelected(null); }} />
-      ) : (
-        <div className="map-instruction"><Crosshair size={14} /> Inspect a zone or shelter to see its assignments.</div>
-      )}
+      {inspectorTarget ? createPortal(inspector, inspectorTarget) : inspector}
     </section>
   );
 }

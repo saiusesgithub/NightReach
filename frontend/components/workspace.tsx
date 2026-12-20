@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, BedDouble, FlaskConical, GitCompareArrows, LoaderCircle, Map, MapPin, Radio, ShieldCheck, Snowflake } from "lucide-react";
+import Link from "next/link";
+import { AlertTriangle, ArrowUpRight, BedDouble, GitCompareArrows, LoaderCircle, Map, MapPin, Radio, ShieldCheck } from "lucide-react";
 import { CityMap } from "./city-map";
 import { NetworkAnalysis } from "./network-analysis";
 import { NetworkDesign } from "./network-design";
@@ -33,6 +34,7 @@ export function Workspace({ scenario, scenarioId }: { scenario: Scenario; scenar
   const [busy, setBusy] = useState(true);
   const [demandTarget, setDemandTarget] = useState("");
   const [capacityTarget, setCapacityTarget] = useState("");
+  const [inspectorTarget, setInspectorTarget] = useState<HTMLDivElement | null>(null);
   const request = useRef<AbortController | null>(null);
 
   const run = useCallback(async (overrides: ScenarioOverrides) => {
@@ -76,23 +78,22 @@ export function Workspace({ scenario, scenarioId }: { scenario: Scenario; scenar
   }
 
   return (
-    <div className={geographic ? "hyderabad-workspace" : undefined}>
+    <div className={geographic ? "editorial-planner hyderabad-workspace" : "editorial-planner"}>
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand"><div className="brand-mark"><Snowflake size={23} strokeWidth={1.65} /></div><span>NightReach</span></div>
+          <Link href="/" className="editorial-wordmark" aria-label="NightReach home">Night<i>Reach.</i></Link>
           <span className="top-divider" />
-          <span className="top-tagline">Winter shelter planning</span>
+          <span className="top-tagline">Winter shelter planner</span>
           <div className="top-status">
             <span className={`connection ${error ? "offline" : busy ? "working" : ""}`} role="status">
               {busy ? <LoaderCircle size={14} className="animate-spin" /> : <span className="status-dot" />}
               {status}
             </span>
-            <span className="synthetic"><FlaskConical size={14} /> Synthetic data</span>
           </div>
         </div>
         {geographic && <div className="geography-notice">
-          <strong>Hyderabad geography; simulated demand, shelter locations and capacities.</strong>
-          <span>Shelter costs are simulated. Straight-line estimates only.</span>
+          <strong>Hyderabad geography. Demand, shelter locations and capacities are simulated.</strong>
+          <span>Costs are simulated. Distances are straight-line estimates.</span>
         </div>}
       </header>
       <main className="workspace">
@@ -122,12 +123,15 @@ export function Workspace({ scenario, scenarioId }: { scenario: Scenario; scenar
           <div className="atlas-main" aria-busy={busy}>
             <Kpis plan={result?.[strategy]} budget={result?.budget} />
             <CityMap scenario={scenario} plan={result?.[strategy]} strategy={strategy} onStrategy={setStrategy}
-              stale={stale} maxTravelDistance={result?.max_travel_distance_m} />
+              stale={stale} maxTravelDistance={result?.max_travel_distance_m} inspectorTarget={inspectorTarget} />
           </div>
-          <ScenarioControls scenario={scenario} draft={draft} onChange={setDraft} busy={busy} pending={stale}
-            valid={overrides !== null} onRun={() => { if (overrides) void run(overrides); }} onReset={reset}
-            demandTarget={demandTarget} capacityTarget={capacityTarget}
-            onDemandTarget={setDemandTarget} onCapacityTarget={setCapacityTarget} />
+          <div className="editorial-planner-rail">
+            <div className="editorial-inspector-slot" ref={setInspectorTarget} />
+            <ScenarioControls scenario={scenario} draft={draft} onChange={setDraft} busy={busy} pending={stale}
+              valid={overrides !== null} onRun={() => { if (overrides) void run(overrides); }} onReset={reset}
+              demandTarget={demandTarget} capacityTarget={capacityTarget}
+              onDemandTarget={setDemandTarget} onCapacityTarget={setCapacityTarget} />
+          </div>
         </div>
         <Comparison result={result} stale={stale} />
         <Method result={result} stale={stale} />
@@ -141,9 +145,9 @@ export function Workspace({ scenario, scenarioId }: { scenario: Scenario; scenar
           }} />}
         <NetworkAnalysis key={completed?.input ?? "initial"} view={view} scenario={scenario} scenarioId={scenarioId}
           normal={result?.optimized} overrides={completed?.overrides} pending={stale} />
-        <footer className="workspace-footer"><Snowflake size={14} /><span>NightReach</span>
-          <a href={geographic ? "/frostbridge" : "/"}>{geographic ? "Frostbridge test scenario" : "Hyderabad planning workspace"}</a>
-          <span>{geographic ? "Demonstration only · straight-line distance" : "Fictional demand, facilities, and travel distances"}</span>
+        <footer className="workspace-footer">
+          <Link href={geographic ? "/frostbridge" : "/planner"}>{geographic ? "Frostbridge test scenario" : "Hyderabad planner"} <ArrowUpRight size={13} aria-hidden="true" /></Link>
+          <span>Planning prototype. For demonstration only.</span>
         </footer>
       </main>
     </div>
