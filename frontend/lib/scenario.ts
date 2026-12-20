@@ -1,6 +1,8 @@
 export interface Coordinates {
   x_m: number;
   y_m: number;
+  latitude?: number;
+  longitude?: number;
 }
 
 export interface Zone extends Coordinates {
@@ -24,7 +26,10 @@ export interface Scenario {
   zones: Zone[];
   shelters: Shelter[];
   distances_m: Record<string, Record<string, number | null>>;
+  distance_model?: "provided" | "great_circle";
 }
+
+export type ScenarioId = "hyderabad" | "frostbridge";
 
 export interface ScenarioOverrides {
   budget?: number;
@@ -36,6 +41,7 @@ export interface ScenarioOverrides {
 
 export interface SolveEvent {
   scenario?: Scenario;
+  scenario_id?: ScenarioId;
   overrides?: ScenarioOverrides;
 }
 
@@ -102,5 +108,7 @@ export const formatDistance = (value: number | null) =>
   value === null ? "—" : `${decimals.format(value)} m`;
 export const formatRuntime = (value: number) => `${milliseconds.format(value)} ms`;
 export const nameFromId = (id: string) => id.split("-").map(
-  (part) => part.charAt(0).toUpperCase() + part.slice(1),
+  (part, index, parts) => part === "demo" ? "DEMO"
+    : parts[0] === "demo" && index === 2 && /^[a-z]$/.test(part) ? part.toUpperCase()
+      : part.charAt(0).toUpperCase() + part.slice(1),
 ).join(" ");

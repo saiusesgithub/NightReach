@@ -9,7 +9,7 @@ import { Comparison, Kpis, Method } from "./results";
 import { defaultDraft, ScenarioControls, toOverrides, type Draft } from "./scenario-controls";
 import { solveScenario } from "@/lib/solver-client";
 import type { WorkspaceView } from "@/lib/analysis";
-import { strategyName, type Scenario, type ScenarioOverrides, type SolveResult, type Strategy } from "@/lib/scenario";
+import { strategyName, type Scenario, type ScenarioId, type ScenarioOverrides, type SolveResult, type Strategy } from "@/lib/scenario";
 
 interface CompletedRun {
   input: string;
@@ -24,7 +24,7 @@ const views = [
   { id: "expansion", title: "Capacity expansion", Icon: BedDouble },
 ] as const;
 
-export function Workspace({ scenario }: { scenario: Scenario }) {
+export function Workspace({ scenario, scenarioId }: { scenario: Scenario; scenarioId: ScenarioId }) {
   const [draft, setDraft] = useState(() => defaultDraft(scenario));
   const [view, setView] = useState<WorkspaceView>("allocation");
   const [strategy, setStrategy] = useState<Strategy>("optimized");
@@ -42,7 +42,7 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
     setError("");
     setBusy(true);
     try {
-      const result = await solveScenario({ overrides }, controller.signal);
+      const result = await solveScenario({ scenario_id: scenarioId, overrides }, controller.signal);
       if (!controller.signal.aborted) setCompleted({ input: JSON.stringify(overrides), result, overrides });
     } catch (failure) {
       if (!controller.signal.aborted) {
@@ -51,7 +51,7 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
     } finally {
       if (!controller.signal.aborted) setBusy(false);
     }
-  }, []);
+  }, [scenarioId]);
 
   useEffect(() => {
     const overrides = toOverrides(defaultDraft(scenario));
@@ -64,6 +64,7 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
   const result = completed?.result;
   const status = busy ? (completed ? "Solver running" : "Connecting to solver") :
     error ? "Solver unavailable" : completed ? "Solver connected" : "Solver waiting";
+  const geographic = scenarioId === "hyderabad";
 
   function reset() {
     const initial = defaultDraft(scenario);
@@ -75,12 +76,12 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
   }
 
   return (
-    <>
+    <div className={geographic ? "hyderabad-workspace" : undefined}>
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand"><div className="brand-mark"><Snowflake size={23} strokeWidth={1.65} /></div><span>NightReach</span></div>
           <span className="top-divider" />
-          <span className="top-tagline">Shelter planning</span>
+          <span className="top-tagline">Winter shelter planning</span>
           <div className="top-status">
             <span className={`connection ${error ? "offline" : busy ? "working" : ""}`} role="status">
               {busy ? <LoaderCircle size={14} className="animate-spin" /> : <span className="status-dot" />}
@@ -89,6 +90,10 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
             <span className="synthetic"><FlaskConical size={14} /> Synthetic data</span>
           </div>
         </div>
+        {geographic && <div className="geography-notice">
+          <strong>Hyderabad geography; simulated demand, shelter locations and capacities.</strong>
+          <span>Shelter costs are simulated. Straight-line estimates only.</span>
+        </div>}
       </header>
       <main className="workspace">
         <div className="atlas-navigation">
@@ -127,17 +132,20 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
         <Comparison result={result} stale={stale} />
         <Method result={result} stale={stale} />
         </>}
-        {view === "network" && <NetworkDesign key={`network:${completed?.input}`} scenario={scenario} base={result?.optimized}
+        {view === "network" && <NetworkDesign key={`network:${completed?.input}`} scenario={scenario} scenarioId={scenarioId} base={result?.optimized}
           overrides={completed?.overrides} pending={stale || busy} onBudget={(budget) => {
             if (!overrides || stale || busy) return;
             setDraft({ ...draft, budget: String(budget) });
             setView("allocation");
             void run({ ...overrides, budget });
           }} />}
-        <NetworkAnalysis key={completed?.input ?? "initial"} view={view} scenario={scenario}
+        <NetworkAnalysis key={completed?.input ?? "initial"} view={view} scenario={scenario} scenarioId={scenarioId}
           normal={result?.optimized} overrides={completed?.overrides} pending={stale} />
-        <footer className="workspace-footer"><Snowflake size={14} /><span>NightReach</span><span>Fictional demand, facilities, and travel distances</span></footer>
+        <footer className="workspace-footer"><Snowflake size={14} /><span>NightReach</span>
+          <a href={geographic ? "/frostbridge" : "/"}>{geographic ? "Frostbridge test scenario" : "Hyderabad planning workspace"}</a>
+          <span>{geographic ? "Demonstration only · straight-line distance" : "Fictional demand, facilities, and travel distances"}</span>
+        </footer>
       </main>
-    </>
+    </div>
   );
 }

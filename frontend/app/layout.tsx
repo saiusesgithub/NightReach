@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "NightReach | Winter Shelter Resilience Engine",
-  description: "Explore winter shelter capacity, accessibility, and activation decisions in synthetic Frostbridge.",
+  description: "Plan simulated winter shelter capacity, allocation and closure scenarios against real Hyderabad geography.",
 };
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -10,6 +10,7 @@ frontend/.next/
 frontend/.env*
 !frontend/.env.example
 frontend/next-env.d.ts
+frontend/public/maps/maplibre-gl-worker.mjs
 frontend/*.tsbuildinfo
 output/playwright/
 .playwright-cli/

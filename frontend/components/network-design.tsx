@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Activity, ArrowRight, ChartNoAxesCombined, CircleHelp, Crosshair, ShieldAlert } from "lucide-react";
 import type { FrontierPoint, NetworkMetrics, NetworkObjective, NetworkResult } from "@/lib/analysis";
-import { formatDistance, formatPct, formatRuntime, nameFromId, number, type Plan, type Scenario, type ScenarioOverrides, type Strategy } from "@/lib/scenario";
+import { formatDistance, formatPct, formatRuntime, nameFromId, number, type Plan, type Scenario, type ScenarioId, type ScenarioOverrides, type Strategy } from "@/lib/scenario";
 import { solveScenario } from "@/lib/solver-client";
 import { CityMap } from "./city-map";
 
@@ -173,8 +173,9 @@ function ObjectiveComparison({ result, objective, onObjective }: {
   );
 }
 
-export function NetworkDesign({ scenario, base, overrides, pending, onBudget }: {
+export function NetworkDesign({ scenario, scenarioId, base, overrides, pending, onBudget }: {
   scenario: Scenario;
+  scenarioId: ScenarioId;
   base?: Plan;
   overrides?: ScenarioOverrides;
   pending: boolean;
@@ -200,7 +201,7 @@ export function NetworkDesign({ scenario, base, overrides, pending, onBudget }: 
     setStatus("working");
     setError("");
     try {
-      const response = await solveScenario({ operation: "network", overrides: { ...overrides, budget } }, controller.signal);
+      const response = await solveScenario({ operation: "network", scenario_id: scenarioId, overrides: { ...overrides, budget } }, controller.signal);
       if (controller.signal.aborted) return;
       setResult(response);
       setStatus("idle");

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, Crosshair, GitFork, Map, Type, X } from "lucide-react";
 import type { AffectedZone } from "@/lib/analysis";
+import { HyderabadMap } from "./hyderabad-map";
 import {
   formatDistance, formatPct, nameFromId, number, strategyName,
   type Coordinates, type Flow, type Plan, type Scenario, type Strategy,
@@ -207,7 +208,8 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
       canvas.scrollLeft = projection(shelter).x / width * canvas.scrollWidth - canvas.clientWidth / 2;
     }
   }, [scenario.shelters, studyShelterId]);
-  const focused = hovered ?? selected;
+  const geographic = scenario.distance_model === "great_circle";
+  const focused = geographic ? selected ?? hovered : hovered ?? selected;
   const mapLabel = study ? (strategy === "baseline" || !study.ready ? "Normal" : study.afterLabel) : strategyName[strategy];
   const inspect = (point: Selection) => {
     setHovered(null);
@@ -229,7 +231,8 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
       <div className="panel-heading map-heading">
         <div className="heading-icon"><Map size={17} /></div>
         <div><h2 id="map-title">{study?.title ?? "Allocation map"}</h2>
-          <p>{study?.description ?? (stale ? "Fictional city grid · Last completed run" : "Fictional city grid · Local coordinates")}</p></div>
+          <p>{study?.description ?? (geographic ? (stale ? "Straight-line estimates · Last completed run" : "Hyderabad basemap · Straight-line estimates")
+            : (stale ? "Fictional city grid · Last completed run" : "Fictional city grid · Local coordinates"))}</p></div>
         <div className="strategy-switch" role="group" aria-label={study ? "Map comparison" : "Map strategy"}>
           {(["baseline", "optimized"] as const).map((mode) => (
             <button type="button" key={mode} aria-pressed={mode === (study && !study.ready ? "baseline" : strategy)}
@@ -239,7 +242,10 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
           ))}
         </div>
       </div>
-      <div className="map-frame">
+      <div className={`map-frame${geographic ? " geographic-frame" : ""}`}>
+        {geographic ? <HyderabadMap scenario={scenario} plan={plan} focused={focused} selected={selected}
+          onSelect={inspect} onHover={setHovered} showFlows={showFlows} showLabels={showLabels}
+          highlightId={studyShelterId} affectedZones={study?.affectedZones} /> :
         <div className="map-canvas" ref={viewport} tabIndex={0} role="region" aria-label="Scrollable city map">
           <svg viewBox={`0 0 ${width} ${height}`} className="city-svg" aria-label={`${scenario.name} ${mapLabel} allocation map`}>
             <CityBackdrop />
@@ -329,11 +335,12 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
               );
             })}
           </svg>
-        </div>
+        </div>}
         <div className="map-tools" aria-label="Map layers">
           <button className="icon-button" title="Allocation flows" aria-label="Allocation flows" aria-pressed={showFlows}
             type="button" onClick={() => setShowFlows(!showFlows)}><GitFork size={16} /></button>
-          <button className="icon-button" title="Zone labels" aria-label="Zone labels" aria-pressed={showLabels}
+          <button className="icon-button" title={geographic ? "Place labels" : "Zone labels"}
+            aria-label={geographic ? "Place labels" : "Zone labels"} aria-pressed={showLabels}
             type="button" onClick={() => setShowLabels(!showLabels)}><Type size={16} /></button>
         </div>
       </div>
@@ -344,7 +351,7 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, ma
         <span><i className="legend-candidate" /> Candidate</span>
         <span><i className="legend-activated" /> Activated</span>
         <span><i className="legend-closed" /> Closed</span>
-        <span><i className="legend-flow" /> Allocation flow</span>
+        <span><i className="legend-flow" /> {geographic ? "Straight-line allocation" : "Allocation flow"}</span>
         {study?.affectedZones?.some((zone) => zone.additional_unmet_demand > 0) &&
           <span><i className="legend-impact loss" /> More unmet</span>}
         {study?.affectedZones?.some((zone) => zone.additional_unmet_demand < 0) &&

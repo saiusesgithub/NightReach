@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowDownRight, BedDouble, Clock3, Gauge, LoaderCircle, ShieldAlert, ShieldCheck, Target, UsersRound, Waypoints } from "lucide-react";
 import { CityMap } from "./city-map";
 import type { ExpansionObjective, ExpansionResult, ResilienceResult, WorkspaceView } from "@/lib/analysis";
-import { formatDistance, formatPct, formatRuntime, nameFromId, number, type Plan, type Scenario, type ScenarioOverrides, type Strategy } from "@/lib/scenario";
+import { formatDistance, formatPct, formatRuntime, nameFromId, number, type Plan, type Scenario, type ScenarioId, type ScenarioOverrides, type Strategy } from "@/lib/scenario";
 import { solveScenario } from "@/lib/solver-client";
 
 const decimal = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -41,6 +41,7 @@ function useStudy<T>() {
 interface ViewProps {
   visible: boolean;
   scenario: Scenario;
+  scenarioId: ScenarioId;
   normal?: Plan;
   overrides?: ScenarioOverrides;
   pending: boolean;
@@ -92,7 +93,7 @@ function StudyComparison({ title, normal, after, afterLabel, change, worstBefore
   );
 }
 
-function ResilienceView({ visible, scenario, normal, overrides, pending }: ViewProps) {
+function ResilienceView({ visible, scenario, scenarioId, normal, overrides, pending }: ViewProps) {
   const { data, error, busy, run } = useStudy<ResilienceResult>();
   const [selectedId, setSelectedId] = useState<string>();
   const [mapView, setMapView] = useState<Strategy>("optimized");
@@ -127,7 +128,7 @@ function ResilienceView({ visible, scenario, normal, overrides, pending }: ViewP
             maxTravelDistance={overrides?.max_travel_distance_m}
             plan={mapView === "optimized" && closurePlan ? closurePlan : startingPlan}
             study={{ title: "Closure impact map", afterLabel: "Disrupted", ready: Boolean(selected),
-              description: selected ? `${selected.shelter_name} failure scenario` : "Normal optimized network",
+              description: selected ? `${label(selected.shelter_id)} failure scenario` : "Normal optimized network",
               shelterKind: "closure", shelterId: selected?.shelter_id,
               affectedZones: mapView === "optimized" ? selected?.affected_zones : undefined }} />
           {startingPlan && selected && <StudyComparison title="Closure comparison" normal={startingPlan}
@@ -143,7 +144,7 @@ function ResilienceView({ visible, scenario, normal, overrides, pending }: ViewP
               onClick={() => {
                 setSelectedId(undefined);
                 setMapView("optimized");
-                void run((signal) => solveScenario({ operation: "resilience", overrides }, signal));
+                void run((signal) => solveScenario({ operation: "resilience", scenario_id: scenarioId, overrides }, signal));
               }}>
               {busy ? <LoaderCircle size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
               {busy ? "Testing closures…" : "Run resilience audit"}
@@ -155,7 +156,7 @@ function ResilienceView({ visible, scenario, normal, overrides, pending }: ViewP
                   {data.failures.map((item, index) => (
                     <li key={item.shelter_id}><button type="button" aria-pressed={item.shelter_id === selected?.shelter_id}
                       onClick={() => { setSelectedId(item.shelter_id); setMapView("optimized"); }}>
-                      <span className="study-rank-number">{index + 1}</span><span className="study-rank-name">{item.shelter_name}</span>
+                      <span className="study-rank-number">{index + 1}</span><span className="study-rank-name">{label(item.shelter_id)}</span>
                       <strong className="tone-red">{count(item.additional_unmet_demand)}</strong>
                       <span className="study-rank-track" aria-hidden="true"><i style={{ width: `${100 * item.additional_unmet_demand / maxLoss}%` }} /></span>
                     </button></li>
@@ -181,7 +182,7 @@ function ResilienceView({ visible, scenario, normal, overrides, pending }: ViewP
   );
 }
 
-function ExpansionView({ visible, scenario, normal, overrides, pending }: ViewProps) {
+function ExpansionView({ visible, scenario, scenarioId, normal, overrides, pending }: ViewProps) {
   const { data, busy, error, run } = useStudy<ExpansionResult>();
   const [beds, setBeds] = useState("20");
   const [objective, setObjective] = useState<ExpansionObjective>("normal");
@@ -226,7 +227,7 @@ function ExpansionView({ visible, scenario, normal, overrides, pending }: ViewPr
             maxTravelDistance={overrides?.max_travel_distance_m}
             plan={mapView === "optimized" && expanded ? expanded : startingPlan}
             study={{ title: "Placement map", afterLabel: "With beds", ready: Boolean(selected),
-              description: selected ? `${selected.shelter_name} · ${count(current?.additional_beds)} additional beds` : "Normal optimized network",
+              description: selected ? `${label(selected.shelter_id)} · ${count(current?.additional_beds)} additional beds` : "Normal optimized network",
               shelterId: selected?.shelter_id, shelterKind: "expansion" }} />
           {startingPlan && selected && current && <StudyComparison title="Placement comparison"
             normal={startingPlan} after={selected.expanded} afterLabel="With beds"
@@ -244,7 +245,7 @@ function ExpansionView({ visible, scenario, normal, overrides, pending }: ViewPr
               if (!valid || !overrides || pending || busy) return;
               setSelectedId(undefined);
               setMapView("optimized");
-              void run((signal) => solveScenario({ operation: "expansion", additional_beds: Number(beds), overrides }, signal));
+              void run((signal) => solveScenario({ operation: "expansion", scenario_id: scenarioId, additional_beds: Number(beds), overrides }, signal));
             }}>
               <label className="control-title" htmlFor="study-beds"><BedDouble size={15} /> Additional beds</label>
               <div className="unit-input"><input id="study-beds" value={beds} inputMode="numeric" type="text"
@@ -282,7 +283,7 @@ function ExpansionView({ visible, scenario, normal, overrides, pending }: ViewPr
                     if (!item) return null;
                     return <li key={id}><button type="button" aria-pressed={id === selected?.shelter_id}
                       onClick={() => { setSelectedId(id); setMapView("optimized"); }}>
-                      <span className="study-rank-number">{index + 1}</span><span className="study-rank-name">{item.shelter_name}</span>
+                      <span className="study-rank-number">{index + 1}</span><span className="study-rank-name">{label(item.shelter_id)}</span>
                       <strong className="tone-mint">{useResilience ? count(item.worst_case_accommodated_demand) :
                         (item.additional_accommodated_demand ? `+${count(item.additional_accommodated_demand)}` : "0")}</strong>
                     </button></li>;
@@ -294,7 +295,7 @@ function ExpansionView({ visible, scenario, normal, overrides, pending }: ViewPr
                     ? "Ranks by worst-case accommodation across the same original shelter failures. Ties favor higher normal accommodation, then shorter total travel."
                     : "Ranks by normal accommodation. Ties favor shorter total person-meters of travel."}</p>
                   {current.options.length > 0 && !recommendation && <p>This bundle produces no improvement under this objective.</p>}
-                  {leadingOption && <p>{leadingOption.shelter_name} accommodates {count(leadingOption.expanded.accommodated_demand)} in normal operation
+                  {leadingOption && <p>{label(leadingOption.shelter_id)} accommodates {count(leadingOption.expanded.accommodated_demand)} in normal operation
                     and {count(leadingOption.worst_case_accommodated_demand)} in its worst failure, with {count(leadingOption.expanded.total_travel_person_m)} person-meters of normal travel.</p>}
                   {useResilience && <p>When the expanded site fails, its added beds are unavailable too.</p>}
                 </div>

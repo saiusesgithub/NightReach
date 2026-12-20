@@ -25,5 +25,9 @@ export async function solveScenario(event: SolverEvent, signal: AbortSignal): Pr
   if (!response.ok) {
     throw new Error(payload.error || "The solver request failed. Try again.");
   }
+  if ((event.scenario_id === "hyderabad" && payload.scenario !== "Hyderabad")
+      || (event.scenario_id === "frostbridge" && payload.scenario !== "Frostbridge")) {
+    throw new Error("The solver returned a different scenario. Reload or retry the study.");
+  }
   return payload as SolverResult;
 }
