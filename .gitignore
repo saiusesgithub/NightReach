@@ -9,3 +9,4 @@ frontend/next-env.d.ts
 frontend/*.tsbuildinfo
 output/playwright/
 .playwright-cli/
+.nightreach-aws/
