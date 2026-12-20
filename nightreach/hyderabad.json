@@ -1,0 +1,313 @@
+{
+  "name": "Hyderabad",
+  "synthetic": true,
+  "distance_model": "great_circle",
+  "budget": 20,
+  "max_travel_distance_m": 2300,
+  "zones": [
+    {
+      "id": "demo-zone-01",
+      "latitude": 17.425,
+      "longitude": 78.449,
+      "x_m": -2758,
+      "y_m": 0,
+      "demand": 81
+    },
+    {
+      "id": "demo-zone-02",
+      "latitude": 17.4168,
+      "longitude": 78.4577,
+      "x_m": -1835,
+      "y_m": -912,
+      "demand": 65
+    },
+    {
+      "id": "demo-zone-03",
+      "latitude": 17.444,
+      "longitude": 78.4702,
+      "x_m": -509,
+      "y_m": 2113,
+      "demand": 78
+    },
+    {
+      "id": "demo-zone-04",
+      "latitude": 17.445,
+      "longitude": 78.4873,
+      "x_m": 1305,
+      "y_m": 2224,
+      "demand": 57
+    },
+    {
+      "id": "demo-zone-05",
+      "latitude": 17.435,
+      "longitude": 78.5005,
+      "x_m": 2705,
+      "y_m": 1112,
+      "demand": 104
+    },
+    {
+      "id": "demo-zone-06",
+      "latitude": 17.4231,
+      "longitude": 78.504,
+      "x_m": 3077,
+      "y_m": -211,
+      "demand": 89
+    },
+    {
+      "id": "demo-zone-07",
+      "latitude": 17.411,
+      "longitude": 78.4981,
+      "x_m": 2451,
+      "y_m": -1557,
+      "demand": 82
+    },
+    {
+      "id": "demo-zone-08",
+      "latitude": 17.405,
+      "longitude": 78.4778,
+      "x_m": 297,
+      "y_m": -2224,
+      "demand": 73
+    },
+    {
+      "id": "demo-zone-09",
+      "latitude": 17.4042,
+      "longitude": 78.4556,
+      "x_m": -2058,
+      "y_m": -2313,
+      "demand": 68
+    },
+    {
+      "id": "demo-zone-10",
+      "latitude": 17.439,
+      "longitude": 78.4423,
+      "x_m": -3469,
+      "y_m": 1557,
+      "demand": 53
+    }
+  ],
+  "shelters": [
+    {
+      "id": "demo-site-a",
+      "latitude": 17.4216,
+      "longitude": 78.4543,
+      "x_m": -2196,
+      "y_m": -378,
+      "capacity": 92,
+      "candidate": false,
+      "activation_cost": 0
+    },
+    {
+      "id": "demo-site-b",
+      "latitude": 17.429,
+      "longitude": 78.4989,
+      "x_m": 2536,
+      "y_m": 445,
+      "capacity": 96,
+      "candidate": false,
+      "activation_cost": 0
+    },
+    {
+      "id": "demo-site-c",
+      "latitude": 17.408,
+      "longitude": 78.4818,
+      "x_m": 721,
+      "y_m": -1890,
+      "capacity": 78,
+      "candidate": false,
+      "activation_cost": 0
+    },
+    {
+      "id": "demo-site-d",
+      "latitude": 17.4462,
+      "longitude": 78.4755,
+      "x_m": 53,
+      "y_m": 2357,
+      "capacity": 69,
+      "candidate": false,
+      "activation_cost": 0
+    },
+    {
+      "id": "demo-site-e",
+      "latitude": 17.4415,
+      "longitude": 78.4528,
+      "x_m": -2355,
+      "y_m": 1835,
+      "capacity": 84,
+      "candidate": true,
+      "activation_cost": 7
+    },
+    {
+      "id": "demo-site-f",
+      "latitude": 17.4122,
+      "longitude": 78.4519,
+      "x_m": -2451,
+      "y_m": -1423,
+      "capacity": 91,
+      "candidate": true,
+      "activation_cost": 8
+    },
+    {
+      "id": "demo-site-g",
+      "latitude": 17.4415,
+      "longitude": 78.4938,
+      "x_m": 1995,
+      "y_m": 1835,
+      "capacity": 74,
+      "candidate": true,
+      "activation_cost": 5
+    },
+    {
+      "id": "demo-site-h",
+      "latitude": 17.4162,
+      "longitude": 78.5067,
+      "x_m": 3363,
+      "y_m": -979,
+      "capacity": 106,
+      "candidate": true,
+      "activation_cost": 9
+    },
+    {
+      "id": "demo-site-i",
+      "latitude": 17.4025,
+      "longitude": 78.4638,
+      "x_m": -1188,
+      "y_m": -2502,
+      "capacity": 77,
+      "candidate": true,
+      "activation_cost": 6
+    },
+    {
+      "id": "demo-site-j",
+      "latitude": 17.4008,
+      "longitude": 78.494,
+      "x_m": 2016,
+      "y_m": -2691,
+      "capacity": 89,
+      "candidate": true,
+      "activation_cost": 8
+    }
+  ],
+  "distances_m": {
+    "demo-zone-01": {
+      "demo-site-a": 678,
+      "demo-site-b": 5313,
+      "demo-site-c": 3960,
+      "demo-site-d": 3669,
+      "demo-site-e": 1878,
+      "demo-site-f": 1456,
+      "demo-site-g": 5095,
+      "demo-site-h": 6199,
+      "demo-site-i": 2954,
+      "demo-site-j": 5481
+    },
+    "demo-zone-02": {
+      "demo-site-a": 644,
+      "demo-site-b": 4577,
+      "demo-site-c": 2738,
+      "demo-site-d": 3775,
+      "demo-site-e": 2795,
+      "demo-site-f": 800,
+      "demo-site-g": 4713,
+      "demo-site-h": 5199,
+      "demo-site-i": 1717,
+      "demo-site-j": 4243
+    },
+    "demo-zone-03": {
+      "demo-site-a": 3008,
+      "demo-site-b": 3472,
+      "demo-site-c": 4188,
+      "demo-site-d": 613,
+      "demo-site-e": 1867,
+      "demo-site-f": 4034,
+      "demo-site-g": 2519,
+      "demo-site-h": 4955,
+      "demo-site-i": 4664,
+      "demo-site-j": 5427
+    },
+    "demo-zone-04": {
+      "demo-site-a": 4362,
+      "demo-site-b": 2163,
+      "demo-site-c": 4155,
+      "demo-site-d": 1259,
+      "demo-site-e": 3680,
+      "demo-site-f": 5235,
+      "demo-site-g": 792,
+      "demo-site-h": 3807,
+      "demo-site-i": 5343,
+      "demo-site-j": 4966
+    },
+    "demo-zone-05": {
+      "demo-site-a": 5123,
+      "demo-site-b": 688,
+      "demo-site-c": 3599,
+      "demo-site-d": 2930,
+      "demo-site-e": 5112,
+      "demo-site-f": 5746,
+      "demo-site-g": 1014,
+      "demo-site-h": 2192,
+      "demo-site-i": 5312,
+      "demo-site-j": 3865
+    },
+    "demo-zone-06": {
+      "demo-site-a": 5276,
+      "demo-site-b": 850,
+      "demo-site-c": 2893,
+      "demo-site-d": 3967,
+      "demo-site-e": 5804,
+      "demo-site-f": 5659,
+      "demo-site-g": 2315,
+      "demo-site-h": 819,
+      "demo-site-i": 4841,
+      "demo-site-j": 2697
+    },
+    "demo-zone-07": {
+      "demo-site-a": 4794,
+      "demo-site-b": 2003,
+      "demo-site-c": 1761,
+      "demo-site-d": 4590,
+      "demo-site-e": 5882,
+      "demo-site-f": 4904,
+      "demo-site-g": 3422,
+      "demo-site-h": 1080,
+      "demo-site-i": 3760,
+      "demo-site-j": 1215
+    },
+    "demo-zone-08": {
+      "demo-site-a": 3102,
+      "demo-site-b": 3483,
+      "demo-site-c": 540,
+      "demo-site-d": 4588,
+      "demo-site-e": 4848,
+      "demo-site-f": 2862,
+      "demo-site-g": 4399,
+      "demo-site-h": 3310,
+      "demo-site-i": 1511,
+      "demo-site-j": 1781
+    },
+    "demo-zone-09": {
+      "demo-site-a": 1940,
+      "demo-site-b": 5358,
+      "demo-site-c": 2812,
+      "demo-site-d": 5125,
+      "demo-site-e": 4158,
+      "demo-site-f": 972,
+      "demo-site-g": 5799,
+      "demo-site-h": 5584,
+      "demo-site-i": 890,
+      "demo-site-j": 4092
+    },
+    "demo-zone-10": {
+      "demo-site-a": 2316,
+      "demo-site-b": 6107,
+      "demo-site-c": 5426,
+      "demo-site-d": 3612,
+      "demo-site-e": 1148,
+      "demo-site-f": 3149,
+      "demo-site-g": 5470,
+      "demo-site-h": 7287,
+      "demo-site-i": 4656,
+      "demo-site-j": 6938
+    }
+  }
+}

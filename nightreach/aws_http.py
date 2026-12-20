@@ -1,4 +1,4 @@
-"""Bounded public API Gateway HTTP API v2 adapter for Frostbridge."""
+"""Bounded public API Gateway HTTP API v2 adapter for the demo scenarios."""
 
 import base64
 import binascii
@@ -7,7 +7,7 @@ from functools import lru_cache
 
 from .lambda_handler import lambda_handler
 from .network_design import MAX_CANDIDATES, MAX_SHELTERS, MAX_ZONES
-from .scenario import load_scenario
+from .scenario import DEFAULT_SCENARIO_ID, SCENARIO_FILES, load_scenario_id, validate_scenario_id
 
 MAX_BODY_BYTES = 8192
 MAX_ADDED_BEDS = 500
@@ -24,9 +24,9 @@ def _response(status, payload):
     }
 
 
-@lru_cache(maxsize=1)
-def _catalog_ids():
-    scenario = load_scenario()
+@lru_cache(maxsize=len(SCENARIO_FILES))
+def _catalog_ids(scenario_id):
+    scenario = load_scenario_id(scenario_id)
     if (len(scenario.zones) > MAX_ZONES or len(scenario.shelters) > MAX_SHELTERS
             or sum(shelter.candidate for shelter in scenario.shelters) > MAX_CANDIDATES):
         raise RuntimeError("Bundled scenario exceeds the public workload limits")
@@ -39,8 +39,8 @@ def _integer(value, name, maximum):
 
 
 def _validate(payload):
-    if not isinstance(payload, dict) or payload.keys() - {"operation", "overrides", "additional_beds"}:
-        raise ValueError("Submit a Frostbridge event with operation, overrides, or additional_beds.")
+    if not isinstance(payload, dict) or payload.keys() - {"operation", "scenario_id", "overrides", "additional_beds"}:
+        raise ValueError("Submit an operation for a bundled demo scenario.")
     operation = payload.get("operation", "solve")
     if operation not in OPERATIONS:
         raise ValueError("operation must be solve, resilience, expansion, or network.")
@@ -53,23 +53,24 @@ def _validate(payload):
     if not isinstance(overrides, dict) or overrides.keys() - (
         NUMBER_LIMITS.keys() | INCREASE_LIMITS.keys() | {"closed_shelters"}
     ):
-        raise ValueError("Invalid Frostbridge overrides.")
+        raise ValueError("Invalid scenario overrides.")
     for field, maximum in NUMBER_LIMITS.items():
         if field in overrides:
             _integer(overrides[field], field, maximum)
 
-    zones, shelters = _catalog_ids()
+    scenario_id = validate_scenario_id(payload.get("scenario_id", DEFAULT_SCENARIO_ID))
+    zones, shelters = _catalog_ids(scenario_id)
     if "closed_shelters" in overrides:
         closures = overrides["closed_shelters"]
         if (not isinstance(closures, list) or len(closures) > MAX_SHELTERS
                 or any(not isinstance(site, str) or site not in shelters for site in closures)
                 or len(set(closures)) != len(closures)):
-            raise ValueError("closed_shelters must list unique Frostbridge shelter IDs.")
+            raise ValueError("closed_shelters must list unique shelter IDs from the selected scenario.")
     for field, ids in (("demand_increases", zones), ("capacity_increases", shelters)):
         if field in overrides:
             increases = overrides[field]
             if not isinstance(increases, dict) or increases.keys() - ids:
-                raise ValueError(f"Invalid Frostbridge IDs in {field}.")
+                raise ValueError(f"Invalid IDs from the selected scenario in {field}.")
             for increase in increases.values():
                 _integer(increase, field, INCREASE_LIMITS[field])
     return operation

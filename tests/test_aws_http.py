@@ -32,6 +32,11 @@ def untimed(value):
     {"operation": "network", "overrides": {"budget": 24}},
     {"operation": "solve", "overrides": {"budget": 9, "closed_shelters": ["canal-hall"],
                                         "demand_increases": {"ironwood": 10}}},
+    {"scenario_id": "hyderabad", "operation": "solve", "overrides": {"budget": 9,
+        "closed_shelters": ["demo-site-a"], "demand_increases": {"demo-zone-01": 10}}},
+    {"scenario_id": "hyderabad", "operation": "resilience"},
+    {"scenario_id": "hyderabad", "operation": "expansion", "additional_beds": 20},
+    {"scenario_id": "hyderabad", "operation": "network", "overrides": {"budget": 24}},
 ])
 def test_gateway_returns_actual_solver_output(payload):
     response = http_handler(request(json.dumps(payload), encoded=True), None)
@@ -55,6 +60,10 @@ def test_gateway_returns_actual_solver_output(payload):
     ('{"overrides":{"closed_shelters":["canal-hall","canal-hall"]}}', 400),
     ('{"overrides":{"demand_increases":{"ironwood":501}}}', 400),
     ('{"overrides":{"capacity_increases":{"unknown":5}}}', 400),
+    ('{"scenario_id":"../winter_city.json"}', 400),
+    ('{"scenario_id":[]}', 400),
+    ('{"scenario_id":"hyderabad","overrides":{"closed_shelters":["canal-hall"]}}', 400),
+    ('{"overrides":{"demand_increases":{"demo-zone-01":1}}}', 400),
 ])
 def test_gateway_rejects_invalid_or_unbounded_payloads(body, status):
     response = http_handler(request(body), None)

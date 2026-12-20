@@ -4,6 +4,11 @@ import json
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from .geography import great_circle_m, validate_point
+
+SCENARIO_FILES = {"frostbridge": "winter_city.json", "hyderabad": "hyderabad.json"}
+DEFAULT_SCENARIO_ID = "frostbridge"
+
 
 def nonnegative_integer(value: int, name: str) -> None:
     if type(value) is not int or value < 0:
@@ -16,6 +21,8 @@ class Zone:
     demand: int
     x_m: int
     y_m: int
+    latitude: float | None = None
+    longitude: float | None = None
 
 
 @dataclass(frozen=True)
@@ -27,6 +34,8 @@ class Shelter:
     candidate: bool = False
     activation_cost: int = 0
     closed: bool = False
+    latitude: float | None = None
+    longitude: float | None = None
 
 
 @dataclass(frozen=True)
@@ -37,10 +46,13 @@ class Scenario:
     distances_m: dict[str, dict[str, int | None]]
     budget: int
     max_travel_distance_m: int
+    distance_model: str = "provided"
 
     def __post_init__(self) -> None:
         nonnegative_integer(self.budget, "budget")
         nonnegative_integer(self.max_travel_distance_m, "max_travel_distance_m")
+        if self.distance_model not in ("provided", "great_circle"):
+            raise ValueError("unsupported distance model")
         for records in (self.zones, self.shelters):
             ids = [record.id for record in records]
             if any(not isinstance(id_, str) or not id_ for id_ in ids):
@@ -50,18 +62,29 @@ class Scenario:
             if any(type(record.x_m) is not int or type(record.y_m) is not int
                    for record in records):
                 raise ValueError("coordinates must be integer meters")
+            for record in records:
+                if self.distance_model == "great_circle":
+                    validate_point(record.latitude, record.longitude)
+                elif record.latitude is not None or record.longitude is not None:
+                    raise ValueError("geographic coordinates require the great-circle distance model")
 
         if set(self.distances_m) != {zone.id for zone in self.zones}:
             raise ValueError("distance matrix must have a row for each zone")
         shelter_ids = {shelter.id for shelter in self.shelters}
+        sites = {shelter.id: shelter for shelter in self.shelters}
         for zone in self.zones:
             nonnegative_integer(zone.demand, f"{zone.id} demand")
             row = self.distances_m[zone.id]
             if set(row) != shelter_ids:
                 raise ValueError(f"{zone.id} needs a distance entry for each shelter")
-            for distance in row.values():
+            for shelter_id, distance in row.items():
                 if distance is not None:
                     nonnegative_integer(distance, "travel distance")
+                if self.distance_model == "great_circle":
+                    shelter = sites[shelter_id]
+                    expected = great_circle_m(zone.latitude, zone.longitude, shelter.latitude, shelter.longitude)
+                    if distance != expected:
+                        raise ValueError(f"{zone.id} to {shelter_id} does not match its great-circle distance")
 
         for shelter in self.shelters:
             nonnegative_integer(shelter.capacity, f"{shelter.id} capacity")
@@ -80,8 +103,18 @@ class Scenario:
 
 def load_scenario(path: Path | None = None) -> Scenario:
     if path is None:
-        path = Path(__file__).with_name("winter_city.json")
+        return load_scenario_id(DEFAULT_SCENARIO_ID)
     return scenario_from_dict(json.loads(path.read_text(encoding="utf-8")))
+
+
+def validate_scenario_id(scenario_id) -> str:
+    if not isinstance(scenario_id, str) or scenario_id not in SCENARIO_FILES:
+        raise ValueError("scenario_id must be frostbridge or hyderabad.")
+    return scenario_id
+
+
+def load_scenario_id(scenario_id: str) -> Scenario:
+    return load_scenario(Path(__file__).with_name(SCENARIO_FILES[validate_scenario_id(scenario_id)]))
 
 
 def scenario_from_dict(data: dict) -> Scenario:
