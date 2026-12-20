@@ -29,6 +29,7 @@ def untimed(value):
     {},
     {"operation": "resilience"},
     {"operation": "expansion", "additional_beds": 20},
+    {"operation": "network", "overrides": {"budget": 24}},
     {"operation": "solve", "overrides": {"budget": 9, "closed_shelters": ["canal-hall"],
                                         "demand_increases": {"ironwood": 10}}},
 ])

@@ -1,5 +1,6 @@
 """Successive shortest augmenting paths with Bellman–Ford on residual edges."""
 
+from collections import deque
 from dataclasses import dataclass
 
 
@@ -51,16 +52,35 @@ class FlowNetwork:
             previous = self._shortest_paths(source)
             if previous[sink] is None:
                 return
+            self._augment(source, sink, previous)
 
-            path = []
-            node = sink
-            while node != source:
-                step = previous[node]
-                assert step is not None
-                node, edge = step
-                path.append(edge)
+    def _augment(self, source: int, sink: int, previous: list[tuple[int, Edge] | None]) -> int:
+        path = []
+        node = sink
+        while node != source:
+            step = previous[node]
+            assert step is not None
+            node, edge = step
+            path.append(edge)
 
-            amount = min(edge.remaining for edge in path)
-            for edge in path:
-                edge.remaining -= amount
-                self.adjacency[edge.target][edge.reverse_index].remaining += amount
+        amount = min(edge.remaining for edge in path)
+        for edge in path:
+            edge.remaining -= amount
+            self.adjacency[edge.target][edge.reverse_index].remaining += amount
+        return amount
+
+    def maximum_flow(self, source: int, sink: int) -> int:
+        """Find the exact maximum flow when only the amount, not the travel cost, matters."""
+        total = 0
+        while True:
+            previous: list[tuple[int, Edge] | None] = [None] * len(self.adjacency)
+            queue = deque([source])
+            while queue and previous[sink] is None:
+                node = queue.popleft()
+                for edge in self.adjacency[node]:
+                    if edge.remaining and edge.target != source and previous[edge.target] is None:
+                        previous[edge.target] = (node, edge)
+                        queue.append(edge.target)
+            if previous[sink] is None:
+                return total
+            total += self._augment(source, sink, previous)

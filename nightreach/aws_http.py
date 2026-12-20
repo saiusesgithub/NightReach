@@ -6,14 +6,12 @@ import json
 from functools import lru_cache
 
 from .lambda_handler import lambda_handler
+from .network_design import MAX_CANDIDATES, MAX_SHELTERS, MAX_ZONES
 from .scenario import load_scenario
 
 MAX_BODY_BYTES = 8192
-MAX_ZONES = 10
-MAX_CANDIDATES = 6
-MAX_SHELTERS = 10
 MAX_ADDED_BEDS = 500
-OPERATIONS = ("solve", "resilience", "expansion")
+OPERATIONS = ("solve", "resilience", "expansion", "network")
 NUMBER_LIMITS = {"budget": 100, "max_travel_distance_m": 10_000}
 INCREASE_LIMITS = {"demand_increases": 500, "capacity_increases": MAX_ADDED_BEDS}
 
@@ -45,7 +43,7 @@ def _validate(payload):
         raise ValueError("Submit a Frostbridge event with operation, overrides, or additional_beds.")
     operation = payload.get("operation", "solve")
     if operation not in OPERATIONS:
-        raise ValueError("operation must be solve, resilience, or expansion.")
+        raise ValueError("operation must be solve, resilience, expansion, or network.")
     if "additional_beds" in payload:
         if operation != "expansion":
             raise ValueError("additional_beds requires the expansion operation.")

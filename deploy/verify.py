@@ -37,6 +37,7 @@ def post(url, body):
 def verify(url):
     records = []
     for payload in ({}, {}, {"operation": "resilience"}, {"operation": "expansion", "additional_beds": 20},
+                    {"operation": "network"}, {"operation": "network", "overrides": {"budget": 24}},
                     {"operation": "solve", "overrides": {"budget": 13, "closed_shelters": ["canal-hall"],
                                                          "demand_increases": {"ironwood": 16}}}):
         status, cloud, elapsed = post(url, json.dumps(payload).encode())
@@ -47,6 +48,12 @@ def verify(url):
         if operation == "resilience":
             outcome = {"worst_closure": cloud["most_consequential_shelter_id"],
                        "worst_accommodated": cloud["worst_case_accommodated_demand"]}
+        elif operation == "network":
+            outcome = {name: {
+                "normal": option["normal_accommodated"],
+                "worst_case": option["worst_case_accommodated"],
+                "spending": option["spending"],
+            } for name, option in cloud["plans"].items()}
         elif operation == "expansion":
             site = cloud["recommended_shelter_ids"]["normal"]
             best = next(option for option in cloud["options"] if option["shelter_id"] == site)

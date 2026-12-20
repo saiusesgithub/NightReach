@@ -1,5 +1,6 @@
 """Baseline and exact shelter activation and allocation strategies."""
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
@@ -86,8 +87,7 @@ def nearest_first(scenario: Scenario) -> Plan:
     return Plan(tuple(active), tuple(flows))
 
 
-def allocate_fixed(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
-    """Allocate to a preselected set of operating shelters without opening facilities."""
+def _allocation_network(scenario: Scenario, active: tuple[Shelter, ...], *, record_routes: bool):
     zones = sorted(scenario.zones, key=lambda zone: zone.id)
     source = 0
     first_shelter = len(zones) + 1
@@ -104,8 +104,14 @@ def allocate_fixed(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
             capacity = min(zone.demand, shelter.capacity)
             if distance is not None and capacity:
                 edge = network.add_edge(zone_node, shelter_node, capacity, distance)
-                routes.append((zone.id, shelter.id, distance, capacity, edge))
+                if record_routes:
+                    routes.append((zone.id, shelter.id, distance, capacity, edge))
+    return network, source, sink, routes
 
+
+def allocate_fixed(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
+    """Allocate to a preselected set of operating shelters without opening facilities."""
+    network, source, sink, routes = _allocation_network(scenario, active, record_routes=True)
     network.solve(source, sink)
     flows = tuple(
         Allocation(zone_id, shelter_id, capacity - edge.remaining, distance)
@@ -115,23 +121,26 @@ def allocate_fixed(scenario: Scenario, active: tuple[Shelter, ...]) -> Plan:
     return Plan(active, flows)
 
 
-def optimize(scenario: Scenario) -> Plan:
-    """Return the best plan across all budget-feasible activation subsets."""
+def accommodated_fixed(scenario: Scenario, active: tuple[Shelter, ...]) -> int:
+    """Solve for capacity only when a caller does not need assignments or travel."""
+    network, source, sink, _ = _allocation_network(scenario, active, record_routes=False)
+    return network.maximum_flow(source, sink)
+
+
+def feasible_configurations(scenario: Scenario) -> Iterator[tuple[Shelter, ...]]:
     existing, candidates = _facilities(scenario)
-    best = allocate_fixed(scenario, existing)
-
-    def objective(plan: Plan) -> tuple[int, int, int, int, tuple[str, ...]]:
-        activated = plan.activated_shelters
-        return -plan.accommodated, plan.total_travel, plan.spending, len(activated), activated
-
-    best_score = objective(best)
-    for size in range(1, len(candidates) + 1):
+    for size in range(len(candidates) + 1):
         for subset in combinations(candidates, size):
-            if sum(shelter.activation_cost for shelter in subset) > scenario.budget:
-                continue
-            active = tuple(sorted(existing + subset, key=lambda shelter: shelter.id))
-            plan = allocate_fixed(scenario, active)
-            score = objective(plan)
-            if score < best_score:
-                best, best_score = plan, score
-    return best
+            if sum(shelter.activation_cost for shelter in subset) <= scenario.budget:
+                yield tuple(sorted(existing + subset, key=lambda shelter: shelter.id))
+
+
+def coverage_key(plan: Plan) -> tuple[int, int, int, int, tuple[str, ...]]:
+    activated = plan.activated_shelters
+    return -plan.accommodated, plan.total_travel, plan.spending, len(activated), activated
+
+
+def optimize(scenario: Scenario) -> Plan:
+    """Return the coverage-first plan across all budget-feasible activation subsets."""
+    return min((allocate_fixed(scenario, active) for active in feasible_configurations(scenario)),
+               key=coverage_key)
