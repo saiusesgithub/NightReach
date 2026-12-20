@@ -1,0 +1,11 @@
+{
+  "budget": 17,
+  "closed_shelters": ["canal-hall"],
+  "demand_increases": {
+    "cedar-heights": 15,
+    "ironwood": 20
+  },
+  "capacity_increases": {
+    "birch-school": 24
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Frostbridge",
+  "synthetic": true,
+  "budget": 20,
+  "max_travel_distance_m": 2600,
+  "zones": [
+    {"id": "alder-ridge", "demand": 76, "x_m": -2100, "y_m": 3000},
+    {"id": "birch-row", "demand": 62, "x_m": -1750, "y_m": 1350},
+    {"id": "canal-works", "demand": 86, "x_m": -500, "y_m": 350},
+    {"id": "cedar-heights", "demand": 73, "x_m": 2100, "y_m": 2950},
+    {"id": "east-market", "demand": 77, "x_m": 1150, "y_m": 350},
+    {"id": "ferry-quarter", "demand": 55, "x_m": 400, "y_m": 1550},
+    {"id": "ironwood", "demand": 69, "x_m": -2300, "y_m": -950},
+    {"id": "mill-flats", "demand": 91, "x_m": 1950, "y_m": -1150},
+    {"id": "northbank", "demand": 58, "x_m": 450, "y_m": 2950},
+    {"id": "station-row", "demand": 66, "x_m": -1100, "y_m": 2400}
+  ],
+  "shelters": [
+    {"id": "birch-school", "capacity": 83, "x_m": -1650, "y_m": 1400},
+    {"id": "canal-hall", "capacity": 76, "x_m": -600, "y_m": 500},
+    {"id": "east-library", "capacity": 92, "x_m": 1300, "y_m": 350},
+    {"id": "northbank-center", "capacity": 61, "x_m": 550, "y_m": 2700},
+    {"id": "alder-gym", "capacity": 106, "x_m": -1900, "y_m": 2950, "candidate": true, "activation_cost": 8},
+    {"id": "cedar-pavilion", "capacity": 88, "x_m": 2000, "y_m": 2650, "candidate": true, "activation_cost": 7},
+    {"id": "ferry-depot", "capacity": 73, "x_m": 450, "y_m": 1500, "candidate": true, "activation_cost": 5},
+    {"id": "ironwood-armory", "capacity": 98, "x_m": -1900, "y_m": -850, "candidate": true, "activation_cost": 9},
+    {"id": "mill-school", "capacity": 115, "x_m": 2000, "y_m": -1000, "candidate": true, "activation_cost": 8},
+    {"id": "station-warehouse", "capacity": 110, "x_m": -1000, "y_m": 2200, "candidate": true, "activation_cost": 6}
+  ],
+  "distances_m": {
+    "alder-ridge": {"birch-school": 2050, "canal-hall": 4000, "east-library": 6050, "northbank-center": 2950, "alder-gym": 250, "cedar-pavilion": 4450, "ferry-depot": 4050, "ironwood-armory": 4050, "mill-school": 8100, "station-warehouse": 1900},
+    "birch-row": {"birch-school": 150, "canal-hall": 2000, "east-library": 4750, "northbank-center": 3850, "alder-gym": 1750, "cedar-pavilion": 5350, "ferry-depot": 4950, "ironwood-armory": 2350, "mill-school": 6100, "station-warehouse": 1600},
+    "canal-works": {"birch-school": 2200, "canal-hall": 250, "east-library": 2500, "northbank-center": 3600, "alder-gym": 4000, "cedar-pavilion": 5100, "ferry-depot": 2800, "ironwood-armory": 2600, "mill-school": 3850, "station-warehouse": 2350},
+    "cedar-heights": {"birch-school": 5300, "canal-hall": 5150, "east-library": 3400, "northbank-center": 1800, "alder-gym": 4300, "cedar-pavilion": 400, "ferry-depot": 3100, "ironwood-armory": 7800, "mill-school": 4050, "station-warehouse": 3850},
+    "east-market": {"birch-school": 4550, "canal-hall": 2600, "east-library": 150, "northbank-center": 2950, "alder-gym": 5650, "cedar-pavilion": 3150, "ferry-depot": 1850, "ironwood-armory": 4250, "mill-school": 2200, "station-warehouse": 4700},
+    "ferry-quarter": {"birch-school": 4700, "canal-hall": 3050, "east-library": 2100, "northbank-center": 1300, "alder-gym": 3700, "cedar-pavilion": 2700, "ferry-depot": 100, "ironwood-armory": 4700, "mill-school": 4150, "station-warehouse": 3250},
+    "ironwood": {"birch-school": 3000, "canal-hall": 3150, "east-library": 4900, "northbank-center": 6500, "alder-gym": 4300, "cedar-pavilion": 7900, "ferry-depot": 5200, "ironwood-armory": 500, "mill-school": 6250, "station-warehouse": 4450},
+    "mill-flats": {"birch-school": 6150, "canal-hall": 4200, "east-library": 2150, "northbank-center": 5250, "alder-gym": 7950, "cedar-pavilion": 3850, "ferry-depot": 4150, "ironwood-armory": 5850, "mill-school": 200, "station-warehouse": 6300},
+    "northbank": {"birch-school": 3650, "canal-hall": 3500, "east-library": 3450, "northbank-center": 350, "alder-gym": 2650, "cedar-pavilion": 1850, "ferry-depot": 1450, "ironwood-armory": 6150, "mill-school": 5500, "station-warehouse": 2200},
+    "station-row": {"birch-school": 1550, "canal-hall": 2400, "east-library": 5150, "northbank-center": 2150, "alder-gym": 1350, "cedar-pavilion": 3650, "ferry-depot": 3250, "ironwood-armory": 4050, "mill-school": 6500, "station-warehouse": 300}
+  }
+}
