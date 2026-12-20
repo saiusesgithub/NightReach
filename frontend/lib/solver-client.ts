@@ -1,6 +1,10 @@
 import type { SolveEvent, SolveResult } from "./scenario";
+import type { ExpansionEvent, ExpansionResult, ResilienceEvent, ResilienceResult, SolverEvent, SolverResult } from "./analysis";
 
-export async function solveScenario(event: SolveEvent, signal: AbortSignal): Promise<SolveResult> {
+export function solveScenario(event: ResilienceEvent, signal: AbortSignal): Promise<ResilienceResult>;
+export function solveScenario(event: ExpansionEvent, signal: AbortSignal): Promise<ExpansionResult>;
+export function solveScenario(event: SolveEvent & { operation?: "solve" }, signal: AbortSignal): Promise<SolveResult>;
+export async function solveScenario(event: SolverEvent, signal: AbortSignal): Promise<SolverResult> {
   let response: Response;
   try {
     response = await fetch("/api/solve", {
@@ -18,7 +22,7 @@ export async function solveScenario(event: SolveEvent, signal: AbortSignal): Pro
   }
   const payload = await response.json();
   if (!response.ok) {
-    throw new Error(payload.error || "Optimization failed. Try again.");
+    throw new Error(payload.error || "The solver request failed. Try again.");
   }
-  return payload as SolveResult;
+  return payload as SolverResult;
 }

@@ -1,5 +1,6 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, Crosshair, GitFork, Map, Type, X } from "lucide-react";
+import type { AffectedZone } from "@/lib/analysis";
 import {
   formatDistance, formatPct, nameFromId, number, strategyName,
   type Coordinates, type Flow, type Plan, type Scenario, type Strategy,
@@ -148,18 +149,40 @@ function MapInspector({ selection, plan, scenario, onClear }: {
   );
 }
 
-export function CityMap({ scenario, plan, strategy, onStrategy, stale }: {
+interface StudyMap {
+  title: string;
+  description: string;
+  afterLabel: string;
+  ready: boolean;
+  shelterId?: string;
+  shelterKind: "closure" | "expansion";
+  affectedZones?: AffectedZone[];
+}
+
+export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: {
   scenario: Scenario;
   plan?: Plan;
   strategy: Strategy;
   onStrategy: (strategy: Strategy) => void;
   stale: boolean;
+  study?: StudyMap;
 }) {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [hovered, setHovered] = useState<Selection | null>(null);
   const [showFlows, setShowFlows] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
+  const viewport = useRef<HTMLDivElement | null>(null);
+  const studyShelterId = study?.shelterId;
+  useEffect(() => {
+    const canvas = viewport.current;
+    if (!canvas || !studyShelterId || canvas.scrollWidth <= canvas.clientWidth) return;
+    const shelter = scenario.shelters.find((site) => site.id === studyShelterId);
+    if (shelter) {
+      canvas.scrollLeft = projection(shelter).x / width * canvas.scrollWidth - canvas.clientWidth / 2;
+    }
+  }, [scenario.shelters, studyShelterId]);
   const focused = hovered ?? selected;
+  const mapLabel = study ? (strategy === "baseline" || !study.ready ? "Normal" : study.afterLabel) : strategyName[strategy];
   const inspect = (point: Selection) => {
     setHovered(null);
     setSelected((previous) => previous?.kind === point.kind && previous.id === point.id ? null : point);
@@ -179,95 +202,108 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale }: {
     <section className="panel map-panel" aria-labelledby="map-title">
       <div className="panel-heading map-heading">
         <div className="heading-icon"><Map size={17} /></div>
-        <div><h2 id="map-title">Allocation map</h2><p>Fictional city grid · {stale ? "Last completed run" : "Local coordinates"}</p></div>
-        <div className="strategy-switch" role="group" aria-label="Map strategy">
+        <div><h2 id="map-title">{study?.title ?? "Allocation map"}</h2>
+          <p>{study?.description ?? (stale ? "Fictional city grid · Last completed run" : "Fictional city grid · Local coordinates")}</p></div>
+        <div className="strategy-switch" role="group" aria-label={study ? "Map comparison" : "Map strategy"}>
           {(["baseline", "optimized"] as const).map((mode) => (
-            <button type="button" key={mode} aria-pressed={strategy === mode} onClick={() => onStrategy(mode)}>
-              {mode === "baseline" ? "Baseline" : strategyName[mode]}
+            <button type="button" key={mode} aria-pressed={mode === (study && !study.ready ? "baseline" : strategy)}
+              disabled={Boolean(study && !study.ready && mode === "optimized")} onClick={() => onStrategy(mode)}>
+              {mode === "baseline" ? (study ? "Normal" : "Baseline") : (study?.afterLabel ?? strategyName[mode])}
             </button>
           ))}
         </div>
       </div>
-      <div className="map-canvas" tabIndex={0} role="region" aria-label="Scrollable city map">
-        <svg viewBox={`0 0 ${width} ${height}`} className="city-svg" aria-label={`${scenario.name} ${strategyName[strategy]} allocation map`}>
-          <CityBackdrop />
-          {showFlows && plan && (
-            <g aria-hidden="true" data-layer="flows" pointerEvents="none">
-              {plan.flows.map((flow) => {
-                const zone = scenario.zones.find((item) => item.id === flow.zone_id);
-                const shelter = scenario.shelters.find((item) => item.id === flow.shelter_id);
-                if (!zone || !shelter) return null;
-                return <path key={`${flow.zone_id}-${flow.shelter_id}`} data-flow={`${flow.zone_id}/${flow.shelter_id}/${flow.people}`}
-                  d={flowPath(zone, shelter)} fill="none" stroke="#62e2c8"
-                  strokeWidth={1 + Math.sqrt(flow.people) * 0.52}
-                  strokeOpacity={focused ? (matches(flow, focused) ? 0.9 : 0.12) : 0.56}
-                  strokeLinecap="round" />;
-              })}
-            </g>
-          )}
-          {scenario.zones.map((zone) => {
-            const point: Selection = { kind: "zone", id: zone.id };
-            const allocation = plan?.zones.find((item) => item.zone_id === zone.id);
-            const demand = allocation?.demand ?? zone.demand;
-            const unmet = allocation && demand ? allocation.unmet_demand / demand : 0;
-            const radius = zoneRadius(demand);
-            const circumference = 2 * Math.PI * radius;
-            const { x, y } = projection(zone);
-            const active = focused?.kind === "zone" && focused.id === zone.id;
-            const left = labelSide[zone.id] === "left";
-            const zoneName = nameFromId(zone.id);
-            const labelY = labelOffset[zone.id] ?? 0;
-            return (
-              <g key={zone.id} className="map-point" transform={`translate(${x} ${y})`} tabIndex={0}
-                role="button" aria-label={`${zoneName} demand zone`}
-                aria-pressed={selected?.kind === "zone" && selected.id === zone.id}
-                onPointerEnter={() => setHovered(point)} onPointerLeave={() => setHovered(null)}
-                onFocus={() => setHovered(point)} onBlur={() => setHovered(null)} onClick={() => inspect(point)}
-                onKeyDown={(event) => keyInspect(event, point)}>
-                <circle r={radius + 5} fill={unmet ? "#e88282" : "#6d9fcb"} fillOpacity={active ? 0.28 : unmet * 0.16} />
-                <circle className="zone-body" r={radius} fill={unmet > 0.5 ? "#503038" : "#223f55"}
-                  stroke={active ? "#f1fbff" : "#729bc0"} strokeWidth={active ? 2 : 1.3} />
-                {unmet > 0 && <circle r={radius} fill="none" stroke="#ed8e8b" strokeWidth="3"
-                  strokeDasharray={`${unmet * circumference} ${circumference}`} transform="rotate(-90)" />}
-                <text className="zone-number" textAnchor="middle" dy=".35em">{number.format(demand)}</text>
-                {(showLabels || active) && (
-                  <>
-                    <rect x={left ? -radius - 12 : radius - 6} y={labelY - 8} width="18" height="16" fill="transparent" />
-                    <text className="zone-label" x={left ? -radius - 9 : radius + 9} y={labelY}
-                      dy=".35em" textAnchor={left ? "end" : "start"}>{zoneName}</text>
-                  </>
-                )}
+      <div className="map-frame">
+        <div className="map-canvas" ref={viewport} tabIndex={0} role="region" aria-label="Scrollable city map">
+          <svg viewBox={`0 0 ${width} ${height}`} className="city-svg" aria-label={`${scenario.name} ${mapLabel} allocation map`}>
+            <CityBackdrop />
+            {showFlows && plan && (
+              <g aria-hidden="true" data-layer="flows" pointerEvents="none">
+                {plan.flows.map((flow) => {
+                  const zone = scenario.zones.find((item) => item.id === flow.zone_id);
+                  const shelter = scenario.shelters.find((item) => item.id === flow.shelter_id);
+                  if (!zone || !shelter) return null;
+                  return <path key={`${flow.zone_id}-${flow.shelter_id}`} data-flow={`${flow.zone_id}/${flow.shelter_id}/${flow.people}`}
+                    d={flowPath(zone, shelter)} fill="none" stroke="#62e2c8"
+                    strokeWidth={1 + Math.sqrt(flow.people) * 0.52}
+                    strokeOpacity={focused ? (matches(flow, focused) ? 0.9 : 0.12) : 0.56}
+                    strokeLinecap="round" />;
+                })}
               </g>
-            );
-          })}
-          {scenario.shelters.map((shelter) => {
-            const point: Selection = { kind: "shelter", id: shelter.id };
-            const use = plan?.shelter_utilization.find((item) => item.shelter_id === shelter.id);
-            const closed = use?.closed ?? shelter.closed;
-            const activated = shelter.candidate && use?.active;
-            const status = closed ? "closed" : activated ? "activated" : shelter.candidate ? "candidate" : "existing";
-            const { anchor, marker: { x, y } } = shelterMarker(shelter, scenario.zones, plan);
-            const active = focused?.kind === "shelter" && focused.id === shelter.id;
-            return (
-              <g key={shelter.id} className={`map-point shelter-marker ${status}`} transform={`translate(${x} ${y})`}
-                tabIndex={0} role="button" aria-label={`${nameFromId(shelter.id)} shelter, ${status}`}
-                aria-pressed={selected?.kind === "shelter" && selected.id === shelter.id}
-                onPointerEnter={() => setHovered(point)} onPointerLeave={() => setHovered(null)}
-                onFocus={() => setHovered(point)} onBlur={() => setHovered(null)} onClick={() => inspect(point)}
-                onKeyDown={(event) => keyInspect(event, point)}>
-                {(anchor.x !== x || anchor.y !== y) &&
-                  <path d={`M0 0 ${anchor.x - x} ${anchor.y - y}`} stroke="currentColor" strokeOpacity=".48" pointerEvents="none" />}
-                <circle r="12" fill="transparent" />
-                {active && <circle r="15" fill="none" stroke="currentColor" opacity=".45" />}
-                {shelter.candidate && !closed ?
-                  <path className="marker-shape" d="M0-10 10 0 0 10-10 0Z" /> :
-                  <rect className="marker-shape" x="-8" y="-8" width="16" height="16" rx="2.5" />}
-                {closed ? <path d="m-3-3 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.5" /> :
-                  <path d="M-3.5 0h7M0-3.5v7" stroke={activated ? "#092c2a" : "currentColor"} strokeWidth="1.4" />}
-              </g>
-            );
-          })}
-        </svg>
+            )}
+            {scenario.zones.map((zone) => {
+              const point: Selection = { kind: "zone", id: zone.id };
+              const allocation = plan?.zones.find((item) => item.zone_id === zone.id);
+              const demand = allocation?.demand ?? zone.demand;
+              const unmet = allocation && demand ? allocation.unmet_demand / demand : 0;
+              const radius = zoneRadius(demand);
+              const circumference = 2 * Math.PI * radius;
+              const { x, y } = projection(zone);
+              const active = focused?.kind === "zone" && focused.id === zone.id;
+              const left = labelSide[zone.id] === "left";
+              const zoneName = nameFromId(zone.id);
+              const labelY = labelOffset[zone.id] ?? 0;
+              const impact = study?.affectedZones?.find((item) => item.zone_id === zone.id);
+              const impactColor = impact && (impact.additional_unmet_demand > 0 ? "#ed8e8b"
+                : impact.additional_unmet_demand < 0 ? "#6de1c5" : "#ecc281");
+              return (
+                <g key={zone.id} className="map-point" transform={`translate(${x} ${y})`} tabIndex={0}
+                  role="button" aria-label={`${zoneName} demand zone`}
+                  aria-pressed={selected?.kind === "zone" && selected.id === zone.id}
+                  onPointerEnter={() => setHovered(point)} onPointerLeave={() => setHovered(null)}
+                  onFocus={() => setHovered(point)} onBlur={() => setHovered(null)} onClick={() => inspect(point)}
+                  onKeyDown={(event) => keyInspect(event, point)}>
+                  {impact && <circle data-affected-zone={zone.id} r={radius + 6} fill="none" stroke={impactColor}
+                    strokeOpacity=".88" strokeWidth="1.7" strokeDasharray="3 2" />}
+                  <circle r={radius + 5} fill={unmet ? "#e88282" : "#6d9fcb"} fillOpacity={active ? 0.28 : unmet * 0.16} />
+                  <circle className="zone-body" r={radius} fill={unmet > 0.5 ? "#503038" : "#223f55"}
+                    stroke={active ? "#f1fbff" : "#729bc0"} strokeWidth={active ? 2 : 1.3} />
+                  {unmet > 0 && <circle r={radius} fill="none" stroke="#ed8e8b" strokeWidth="3"
+                    strokeDasharray={`${unmet * circumference} ${circumference}`} transform="rotate(-90)" />}
+                  <text className="zone-number" textAnchor="middle" dy=".35em">{number.format(demand)}</text>
+                  {(showLabels || active) && (
+                    <>
+                      <rect x={left ? -radius - 12 : radius - 6} y={labelY - 8} width="18" height="16" fill="transparent" />
+                      <text className="zone-label" x={left ? -radius - 9 : radius + 9} y={labelY}
+                        dy=".35em" textAnchor={left ? "end" : "start"}>{zoneName}</text>
+                    </>
+                  )}
+                </g>
+              );
+            })}
+            {scenario.shelters.map((shelter) => {
+              const point: Selection = { kind: "shelter", id: shelter.id };
+              const use = plan?.shelter_utilization.find((item) => item.shelter_id === shelter.id);
+              const closed = use?.closed ?? shelter.closed;
+              const activated = shelter.candidate && use?.active;
+              const status = closed ? "closed" : activated ? "activated" : shelter.candidate ? "candidate" : "existing";
+              const { anchor, marker: { x, y } } = shelterMarker(shelter, scenario.zones, plan);
+              const active = focused?.kind === "shelter" && focused.id === shelter.id;
+              const highlighted = study?.shelterId === shelter.id;
+              return (
+                <g key={shelter.id} className={`map-point shelter-marker ${status}`} transform={`translate(${x} ${y})`}
+                  tabIndex={0} role="button" aria-label={`${nameFromId(shelter.id)} shelter, ${status}`}
+                  aria-pressed={selected?.kind === "shelter" && selected.id === shelter.id}
+                  onPointerEnter={() => setHovered(point)} onPointerLeave={() => setHovered(null)}
+                  onFocus={() => setHovered(point)} onBlur={() => setHovered(null)} onClick={() => inspect(point)}
+                  onKeyDown={(event) => keyInspect(event, point)}>
+                  {(anchor.x !== x || anchor.y !== y) &&
+                    <path d={`M0 0 ${anchor.x - x} ${anchor.y - y}`} stroke="currentColor" strokeOpacity=".48" pointerEvents="none" />}
+                  <circle r="12" fill="transparent" />
+                  {highlighted && <circle data-study-shelter={shelter.id} r="17" fill="none"
+                    stroke={study.shelterKind === "closure" ? "#ed8e8b" : "#6de1c5"}
+                    strokeWidth="2" strokeDasharray="4 2" />}
+                  {active && <circle r="15" fill="none" stroke="currentColor" opacity=".45" />}
+                  {shelter.candidate && !closed ?
+                    <path className="marker-shape" d="M0-10 10 0 0 10-10 0Z" /> :
+                    <rect className="marker-shape" x="-8" y="-8" width="16" height="16" rx="2.5" />}
+                  {closed ? <path d="m-3-3 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.5" /> :
+                    <path d="M-3.5 0h7M0-3.5v7" stroke={activated ? "#092c2a" : "currentColor"} strokeWidth="1.4" />}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
         <div className="map-tools" aria-label="Map layers">
           <button className="icon-button" title="Allocation flows" aria-label="Allocation flows" aria-pressed={showFlows}
             type="button" onClick={() => setShowFlows(!showFlows)}><GitFork size={16} /></button>
@@ -283,6 +319,14 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale }: {
         <span><i className="legend-activated" /> Activated</span>
         <span><i className="legend-closed" /> Closed</span>
         <span><i className="legend-flow" /> Allocation flow</span>
+        {study?.affectedZones?.some((zone) => zone.additional_unmet_demand > 0) &&
+          <span><i className="legend-impact loss" /> More unmet</span>}
+        {study?.affectedZones?.some((zone) => zone.additional_unmet_demand < 0) &&
+          <span><i className="legend-impact gain" /> Fewer unmet</span>}
+        {study?.affectedZones?.some((zone) => zone.additional_unmet_demand === 0) &&
+          <span><i className="legend-impact reassigned" /> Reassigned</span>}
+        {study?.shelterId && <span><i className={`legend-impact ${study.shelterKind === "closure" ? "loss" : "gain"}`} />
+          {study.shelterKind === "closure" ? "Tested shelter" : "Placement site"}</span>}
       </div>
       {focused && plan ? (
         <MapInspector selection={focused} plan={plan} scenario={scenario} onClear={() => { setHovered(null); setSelected(null); }} />

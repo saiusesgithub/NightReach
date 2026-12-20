@@ -1,20 +1,30 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, FlaskConical, Globe2, LoaderCircle, MapPin, Radio, Snowflake } from "lucide-react";
+import { AlertTriangle, BedDouble, FlaskConical, Globe2, LoaderCircle, Map, MapPin, Radio, ShieldCheck, Snowflake } from "lucide-react";
 import { CityMap } from "./city-map";
+import { NetworkAnalysis } from "./network-analysis";
 import { Comparison, Kpis, Method } from "./results";
 import { defaultDraft, ScenarioControls, toOverrides, type Draft } from "./scenario-controls";
 import { solveScenario } from "@/lib/solver-client";
+import type { WorkspaceView } from "@/lib/analysis";
 import { strategyName, type Scenario, type ScenarioOverrides, type SolveResult, type Strategy } from "@/lib/scenario";
 
 interface CompletedRun {
   input: string;
   result: SolveResult;
+  overrides: ScenarioOverrides;
 }
+
+const views = [
+  { id: "allocation", title: "Allocation", Icon: Map },
+  { id: "resilience", title: "Resilience", Icon: ShieldCheck },
+  { id: "expansion", title: "Capacity expansion", Icon: BedDouble },
+] as const;
 
 export function Workspace({ scenario }: { scenario: Scenario }) {
   const [draft, setDraft] = useState(() => defaultDraft(scenario));
+  const [view, setView] = useState<WorkspaceView>("allocation");
   const [strategy, setStrategy] = useState<Strategy>("optimized");
   const [completed, setCompleted] = useState<CompletedRun>();
   const [error, setError] = useState("");
@@ -31,7 +41,7 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
     setBusy(true);
     try {
       const result = await solveScenario({ overrides }, controller.signal);
-      if (!controller.signal.aborted) setCompleted({ input: JSON.stringify(overrides), result });
+      if (!controller.signal.aborted) setCompleted({ input: JSON.stringify(overrides), result, overrides });
     } catch (failure) {
       if (!controller.signal.aborted) {
         setError(failure instanceof Error ? failure.message : "The optimization request failed.");
@@ -90,6 +100,11 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
             <span>{scenario.zones.length} demand zones <span className="context-dot">·</span> {scenario.shelters.length} shelter sites</span>
           </div>
         </section>
+        <nav aria-label="Planning views" className="planning-views">
+          {views.map(({ id, title, Icon }) => <button key={id} type="button" aria-pressed={view === id}
+            onClick={() => setView(id)}><Icon size={16} /> {title}</button>)}
+        </nav>
+        {view === "allocation" && <>
         <div className="metric-heading">
           <span><Radio size={14} /> {strategyName[strategy]} overview</span>
           <span className={stale ? "tone-amber" : ""} role="status">
@@ -110,6 +125,9 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
         </div>
         <Comparison result={result} stale={stale} />
         <Method result={result} stale={stale} />
+        </>}
+        <NetworkAnalysis key={completed?.input ?? "initial"} view={view} scenario={scenario}
+          normal={result?.optimized} overrides={completed?.overrides} pending={stale} />
         <footer className="workspace-footer"><Snowflake size={14} /><span>NightReach</span><span>Fictional demand, facilities, and travel distances</span></footer>
       </main>
     </>

@@ -24,7 +24,13 @@ export async function POST(request: Request) {
       const message = typeof payload?.error === "string" ? payload.error : "The solver rejected the request.";
       return NextResponse.json({ error: message }, { status: upstream.status });
     }
-    if (payload?.synthetic !== true || !payload.baseline || !payload.optimized) {
+    const operation = event && typeof event === "object" && "operation" in event ? event.operation : "solve";
+    const matchesOperation = operation === "resilience"
+      ? payload?.operation === operation && payload.normal && Array.isArray(payload.failures)
+      : operation === "expansion"
+        ? payload?.operation === operation && payload.normal && Array.isArray(payload.options)
+        : payload?.baseline && payload.optimized;
+    if (payload?.synthetic !== true || !matchesOperation) {
       return NextResponse.json({ error: "The solver returned an unexpected response." }, { status: 502 });
     }
     return NextResponse.json(payload, { headers: { "Cache-Control": "no-store" } });
