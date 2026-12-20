@@ -2,6 +2,8 @@
 
 Both stacks use Asia Pacific (Hyderabad), `ap-south-2`. The browser calls a same-origin Next.js route, which forwards the request to `NIGHTREACH_SOLVER_URL` from the frontend Lambda environment. The current Next.js version is 16.5.3. Amplify's current SSR adapter supports the framework version in supported regions, including Mumbai. The deployment identity lacked Amplify access, so this deployment uses AWS Lambda Web Adapter to run the existing Next.js server. [Amplify SSR compatibility](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-supported-features.html) · [Lambda Web Adapter](https://aws.github.io/aws-lambda-web-adapter/)
 
+The frontend serves the public landing page at `/`, the Hyderabad planner at `/planner`, and the Frostbridge test scenario at `/frostbridge`. A visual-only release updates `nightreach-web`. The planner continues to use the existing solver gateway.
+
 | Resources | Configuration |
 | --- | --- |
 | `nightreach-optimizer` | Python 3.13 ZIP, 128 MB, 5-second timeout, HTTP API v2 wrapper around the existing solver |

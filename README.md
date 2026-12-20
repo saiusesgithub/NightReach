@@ -2,18 +2,18 @@
 
 **Winter Shelter Resilience Engine** · AWS Winter Hacks 2026
 
-[Open the live demo](https://k9ijzmr904.execute-api.ap-south-2.amazonaws.com/) · [Try a two-minute walkthrough](#two-minute-walkthrough) · [Run locally](#run-locally)
+[Live demo](https://k9ijzmr904.execute-api.ap-south-2.amazonaws.com/) · [Open the Hyderabad planner](https://k9ijzmr904.execute-api.ap-south-2.amazonaws.com/planner) · [Try a two-minute walkthrough](#two-minute-walkthrough) · [Run locally](#run-locally)
 
 When cold weather increases shelter demand, planners must choose which temporary sites to open and assign people to reachable beds within a budget. NightReach computes those assignments, finds the shelter closures with the largest impact, and ranks where extra beds would do the most good.
 
 **Hyderabad geography; simulated demand, shelter locations and capacities.** Activation costs are also simulated. The map uses real Hyderabad geography around Hussain Sagar. The solver uses reproducible straight-line distances. [Map data, distance formula and attribution](docs/hyderabad-geography.md)
 
-![NightReach Hyderabad workspace showing 592 accommodated in the optimized plan](docs/screenshots/hyderabad-allocation.png)
+![NightReach Hyderabad workspace showing 592 accommodated in the optimized plan](docs/screenshots/editorial-planner.png)
 
 ## Two-minute walkthrough
 
 1. **Allocation.** Switch between **Baseline** and **Optimized** to compare the same shelter budget and travel limit. Edit the budget or close a shelter, then run optimization again.
-2. **Network design.** Compare both objectives with the default **20-unit budget**. Resilience-first trades eight fewer assignments in normal operation for two more beds filled in the worst closure. Select **Critical closure** to see who is affected, then choose a sample in the budget frontier. [Hyderabad network design screenshot](docs/screenshots/hyderabad-network.png)
+2. **Network design.** Compare both objectives with the default **20-unit budget**. Resilience-first trades eight fewer assignments in normal operation for two more beds filled in the worst closure. Select **Critical closure** to see who is affected, then choose a sample in the budget frontier. [Hyderabad network design screenshot](docs/screenshots/editorial-network.png)
 3. **Resilience and capacity expansion.** Audit single-site failures for the fixed optimized network. Analyze **20 beds** to compare locations. DEMO Site A ranks first by normal coverage and travel. DEMO Site D ranks first for single-failure resilience.
 
 ## Hyderabad benchmark
@@ -97,7 +97,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The frontend uses `http://127.0.0.1:8000/api/solve` by default. Set `NIGHTREACH_SOLVER_URL` in `frontend/.env.local` to use another solver endpoint.
+Open the [landing page](http://localhost:3000) or go straight to the [Hyderabad planner](http://localhost:3000/planner). The frontend uses `http://127.0.0.1:8000/api/solve` by default. Set `NIGHTREACH_SOLVER_URL` in `frontend/.env.local` to use another solver endpoint.
 
 On macOS or Linux, activate the environment with `source .venv/bin/activate`, then use `python` and `npm` in place of the Windows executable paths above.
 
