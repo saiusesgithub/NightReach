@@ -1,3 +1,11 @@
 .venv/
 __pycache__/
 .pytest_cache/
+frontend/node_modules/
+frontend/.next/
+frontend/.env*
+!frontend/.env.example
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+output/playwright/
+.playwright-cli/

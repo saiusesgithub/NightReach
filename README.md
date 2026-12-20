@@ -1,6 +1,37 @@
 # NightReach
 
-NightReach is a winter shelter planning prototype for AWS Winter Hacks 2026. Given demand, shelter capacity, travel distances, and an activation budget, it computes which temporary shelters to open and how many people to assign from each zone to each shelter. This Phase 1 engine runs on synthetic data. The results describe a fictional scenario and support a software demonstration.
+NightReach is a winter shelter planning prototype for AWS Winter Hacks 2026. Given demand, shelter capacity, travel distances, and an activation budget, it computes which temporary shelters to open and how many people to assign from each zone to each shelter. The engine runs on synthetic data. The results describe a fictional scenario and support a software demonstration.
+
+## Run the Phase 2 workspace
+
+Start the standard-library Python HTTP adapter from the repository root.
+
+```powershell
+python -m nightreach.api
+```
+
+In another terminal, install the frontend dependencies and start Next.js. Use Node.js 20.9 or newer.
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open [the local workspace](http://localhost:3000). It computes the default Frostbridge comparison on load. Switch between the two map strategies, select a marker to inspect its assignments, or edit the inputs and choose **Run optimization**. While inputs are pending, the previous result remains visibly identified as such. Reset restores the default inputs and runs the solver again.
+
+The browser sends solve events to the same-origin Next.js route `POST /api/solve`. It forwards them to `http://127.0.0.1:8000/api/solve` by default. Set `NIGHTREACH_SOLVER_URL` in `frontend/.env.local` to use another HTTP endpoint and restart Next.js. A future Lambda Function URL or API Gateway integration can implement the same event and JSON response contract. The Next.js route reads this setting at runtime. [Next.js environment variables](https://nextjs.org/docs/app/guides/environment-variables)
+
+The local Python adapter exposes `GET /health` and `POST /api/solve`. It passes the JSON event to the existing Lambda handler. The frontend imports the original Frostbridge catalog for map coordinates and form defaults. Allocation counts, metrics, flows, and runtimes come from a solver response. The SVG uses a schematic projection and allocation links. Route distances in the inspector are in meters from the synthetic travel matrix.
+
+Run verification from the repository root, then from the frontend directory.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+cd frontend
+npm.cmd run typecheck
+npm.cmd run build
+```
 
 ## Run Phase 1
 
