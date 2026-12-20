@@ -6,6 +6,8 @@
 
 The bundled JSON defines the input schema. A custom scenario must set `synthetic` to `true` and provide a matrix entry for every zone and shelter pair. Distances, demand, capacity, budget, and activation costs are nonnegative integers. A matrix entry of `null` indicates an unavailable route. The solver reads the matrix as supplied. Coordinates describe map locations.
 
+[Hyderabad](../nightreach/hyderabad.json) is the default browser workspace. It uses real geographic coordinates for hypothetical sites and a 2,300 m straight-line limit. All 100 matrix entries are computed from the coordinates and verified at load time. Both strategies share the matrix. [Distance model and map data](hyderabad-geography.md)
+
 The optional [what-if payload](../examples/what-if.json) lowers the budget, closes Canal Hall, increases demand in two zones, and adds beds at Birch School. The supported fields are:
 
 | Field | Effect |
@@ -77,7 +79,7 @@ Northbank Center ranked first under both 20-bed objectives. Normal accommodation
 
 ## Lambda handler
 
-The direct-invocation handler is `nightreach.lambda_handler.lambda_handler`. An empty event object runs Frostbridge. The event can include an inline `scenario` object, an `overrides` object, or both. The default operation returns the same JSON-serializable comparison as the CLI. The bundled scenario JSON belongs alongside the Python modules in the deployment package. [AWS Lambda Python handler documentation](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html)
+The direct-invocation handler is `nightreach.lambda_handler.lambda_handler`. An empty event object runs Frostbridge. Select Hyderabad with `"scenario_id":"hyderabad"`. Direct and local callers can supply an inline `scenario` instead of a selector. Both support an `overrides` object. The public endpoint only permits selectors for bundled scenarios. The default operation returns the same JSON-serializable comparison as the CLI. The bundled scenario JSON belongs alongside the Python modules in the deployment package. [AWS Lambda Python handler documentation](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html)
 
 The existing `POST /api/solve` gateway forwards these operations to the same URL configured by `NIGHTREACH_SOLVER_URL`. Apply `overrides` with any operation to use the same scenario edits as the workspace.
 

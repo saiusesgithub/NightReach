@@ -42,7 +42,7 @@ def ignore_missing(args, *command, spec=None):
 def zip_backend(path):
     package = ROOT / "nightreach"
     with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
-        for source in sorted([*package.glob("*.py"), package / "winter_city.json"]):
+        for source in sorted([*package.glob("*.py"), package / "winter_city.json", package / "hyderabad.json"]):
             archive.write(source, source.relative_to(ROOT).as_posix())
 
 
@@ -66,6 +66,11 @@ def zip_frontend(path):
         for source in sorted((output / "static").rglob("*")):
             if source.is_file():
                 relative = relative_app / ".next" / "static" / source.relative_to(output / "static")
+                archive.write(source, relative.as_posix())
+        public = ROOT / "frontend" / "public"
+        for source in sorted(public.rglob("*")):
+            if source.is_file():
+                relative = relative_app / "public" / source.relative_to(public)
                 archive.write(source, relative.as_posix())
         bootstrap = ZipInfo("run.sh")
         bootstrap.create_system = 3

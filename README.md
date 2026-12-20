@@ -6,17 +6,33 @@
 
 When cold weather increases shelter demand, planners must choose which temporary sites to open and assign people to reachable beds within a budget. NightReach computes those assignments, finds the shelter closures with the largest impact, and ranks where extra beds would do the most good.
 
-**Synthetic-data disclosure.** Frostbridge is a fictional city. Its 713 people across 10 demand zones, 10 shelter locations, capacities, and travel distances are modeled for this demonstration.
+**Hyderabad geography; simulated demand, shelter locations and capacities.** Activation costs are also simulated. The map uses real Hyderabad geography around Hussain Sagar. The solver uses reproducible straight-line distances. [Map data, distance formula and attribution](docs/hyderabad-geography.md)
 
-![NightReach allocation workspace for synthetic Frostbridge, showing 610 accommodated people and the assignment map](docs/screenshots/allocation.png)
+![NightReach Hyderabad workspace showing 592 accommodated in the optimized plan](docs/screenshots/hyderabad-allocation.png)
 
 ## Two-minute walkthrough
 
 1. **Allocation.** Switch between **Baseline** and **Optimized** to compare the same shelter budget and travel limit. Edit the budget or close a shelter, then run optimization again.
-2. **Network design.** Compare objectives at the default budget of **20 units**, where both agree. Set the analysis budget to **24** and compare again. Resilience-first gives up three normal assignments to accommodate eight more people in the worst closure. Select **Critical closure** to inspect that plan, then choose a budget sample in the frontier. [Network design screenshot](docs/screenshots/network-design.png)
-3. **Resilience and capacity expansion.** Run the existing fixed-network closure audit, or analyze **20 beds**. Northbank Center leads both bed-placement rankings in the default scenario. [Resilience screenshot](docs/screenshots/resilience.png) · [Expansion screenshot](docs/screenshots/expansion.png)
+2. **Network design.** Compare both objectives with the default **20-unit budget**. Resilience-first trades eight fewer assignments in normal operation for two more beds filled in the worst closure. Select **Critical closure** to see who is affected, then choose a sample in the budget frontier. [Hyderabad network design screenshot](docs/screenshots/hyderabad-network.png)
+3. **Resilience and capacity expansion.** Audit single-site failures for the fixed optimized network. Analyze **20 beds** to compare locations. DEMO Site A ranks first by normal coverage and travel. DEMO Site D ranks first for single-failure resilience.
 
-## Frostbridge benchmark
+## Hyderabad benchmark
+
+The default scenario has 750 simulated people, 10 demand zones, 10 demo shelter sites, a 20-unit budget, and a 2,300 m straight-line limit.
+
+| Plan | Normal accommodated | Coverage | Worst single closure | Spend | Average straight-line distance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nearest-first baseline | 552 | 73.60% | — | 18 | 814.27 m |
+| Coverage-first | 592 | 78.93% | 486 | 20 | 760.90 m |
+| Resilience-first | 584 | 77.87% | 488 | 20 | 828.04 m |
+
+Coverage-first opens G, H and I. Its critical closure is DEMO Site H. Resilience-first opens E, F and G. Its critical closure is DEMO Site B. Adding 20 beds at Site A or Site D yields 612 accommodated in normal operation. The worst closure leaves 500 accommodated with Site A or 506 with Site D, versus 486 before expansion.
+
+At budgets of 0, 12 and 18 units, both objectives accommodate 335, 493 and 570 in normal operation. The corresponding worst single closures leave 239, 397 and 474 accommodated. The default 20-unit frontier is the first sampled budget where their selections differ.
+
+## Frostbridge regression benchmark
+
+[Open the fictional Frostbridge test scenario](https://k9ijzmr904.execute-api.ap-south-2.amazonaws.com/frostbridge). Its demand, geography, capacities and distances are synthetic.
 
 | Allocation strategy | Accommodated | Unmet | Coverage | Budget used | Average travel |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -99,11 +115,13 @@ To compare the live HTTPS API with local results, run this from the repository r
 
 ```powershell
 python deploy/verify.py https://wgvu0nkv0g.execute-api.ap-south-2.amazonaws.com/api/solve
+python deploy/verify.py https://wgvu0nkv0g.execute-api.ap-south-2.amazonaws.com/api/solve --scenario hyderabad
 ```
 
 ## Limitations and credits
 
-- Exact facility selection grows exponentially with the candidate count. The public API is limited to the bundled Frostbridge dataset.
+- Exact facility selection grows exponentially with the candidate count. The public API accepts only the bundled Hyderabad and Frostbridge scenarios.
+- Hyderabad links use great-circle distances. They do not model road or walking routes, travel time, or accessibility barriers. The pitched map shows a limited set of footprints with estimated rendering heights.
 - The solver uses static travel distances and capacity, allows zone demand to split across shelters, and has no formal fairness objective.
 - The audit models one failure at a time. Expansion places an entire bundle at one site and does not assess physical feasibility or cost. The application is a synthetic planning prototype.
 - OpenAI Codex assisted with implementation, testing, deployment, and documentation. Playwright CLI verified the public browser workflows.

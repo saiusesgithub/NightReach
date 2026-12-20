@@ -1,4 +1,4 @@
-"""Compare the deployed Frostbridge HTTP API with direct local engine calls."""
+"""Compare a deployed demo scenario with direct local engine calls."""
 
 import argparse
 import json
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from nightreach.lambda_handler import lambda_handler
+from nightreach.scenario import load_scenario_id
 
 
 def without_timing(value):
@@ -34,12 +35,15 @@ def post(url, body):
         return response.status, payload, round((perf_counter() - begin) * 1000, 1)
 
 
-def verify(url):
+def verify(url, scenario_id="frostbridge"):
+    scenario = load_scenario_id(scenario_id)
+    selector = {"scenario_id": scenario_id} if scenario_id == "hyderabad" else {}
     records = []
     for payload in ({}, {}, {"operation": "resilience"}, {"operation": "expansion", "additional_beds": 20},
                     {"operation": "network"}, {"operation": "network", "overrides": {"budget": 24}},
-                    {"operation": "solve", "overrides": {"budget": 13, "closed_shelters": ["canal-hall"],
-                                                         "demand_increases": {"ironwood": 16}}}):
+                    {"operation": "solve", "overrides": {"budget": 13, "closed_shelters": [scenario.shelters[0].id],
+                                                         "demand_increases": {scenario.zones[0].id: 16}}}):
+        payload = selector | payload
         status, cloud, elapsed = post(url, json.dumps(payload).encode())
         local = lambda_handler(payload, None)
         if status != 200 or without_timing(cloud) != without_timing(local):
@@ -82,5 +86,6 @@ def verify(url):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url")
+    parser.add_argument("--scenario", choices=("frostbridge", "hyderabad"), default="frostbridge")
     arguments = parser.parse_args()
-    print(json.dumps(verify(arguments.url), indent=2))
+    print(json.dumps(verify(arguments.url, arguments.scenario), indent=2))
