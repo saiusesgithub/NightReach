@@ -1,8 +1,9 @@
 import type { SolveEvent, SolveResult } from "./scenario";
-import type { ExpansionEvent, ExpansionResult, ResilienceEvent, ResilienceResult, SolverEvent, SolverResult } from "./analysis";
+import type { ExpansionEvent, ExpansionResult, NetworkEvent, NetworkResult, ResilienceEvent, ResilienceResult, SolverEvent, SolverResult } from "./analysis";
 
 export function solveScenario(event: ResilienceEvent, signal: AbortSignal): Promise<ResilienceResult>;
 export function solveScenario(event: ExpansionEvent, signal: AbortSignal): Promise<ExpansionResult>;
+export function solveScenario(event: NetworkEvent, signal: AbortSignal): Promise<NetworkResult>;
 export function solveScenario(event: SolveEvent & { operation?: "solve" }, signal: AbortSignal): Promise<SolveResult>;
 export async function solveScenario(event: SolverEvent, signal: AbortSignal): Promise<SolverResult> {
   let response: Response;

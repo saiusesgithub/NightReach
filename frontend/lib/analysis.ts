@@ -1,7 +1,7 @@
 import type { Plan, SolveEvent, SolveResult } from "./scenario";
 
 export type AnalysisOperation = "resilience" | "expansion";
-export type WorkspaceView = "allocation" | AnalysisOperation;
+export type WorkspaceView = "allocation" | "network" | AnalysisOperation;
 export type ExpansionObjective = "normal" | "resilience";
 
 export interface AffectedZone {
@@ -70,6 +70,50 @@ export interface ExpansionResult extends FixedNetworkResult {
 export type ResilienceEvent = SolveEvent & { operation: "resilience" };
 export type ExpansionEvent = SolveEvent & { operation: "expansion"; additional_beds?: number };
 
-export type AnalysisEvent = ResilienceEvent | ExpansionEvent;
+export type NetworkObjective = "coverage_first" | "resilience_first";
+
+export interface NetworkMetrics {
+  normal_accommodated: number;
+  normal_coverage_pct: number;
+  worst_case_accommodated: number;
+  worst_case_coverage_pct: number;
+  activated_shelters: string[];
+  active_shelters: string[];
+  spending: number;
+  critical_shelter_id: string | null;
+  total_travel_person_m: number;
+  average_travel_m: number | null;
+}
+
+export interface FrontierMetrics extends NetworkMetrics {
+  normal_gain_people: number | null;
+  worst_case_gain_people: number | null;
+  normal_gain_pp: number | null;
+  worst_case_gain_pp: number | null;
+}
+
+export type FrontierPoint = { budget: number } & Record<NetworkObjective, FrontierMetrics>;
+
+interface NetworkPlan extends NetworkMetrics {
+  normal: Plan;
+  disrupted: Plan | null;
+}
+
+export interface NetworkResult {
+  operation: "network";
+  synthetic: true;
+  scenario: string;
+  budget: number;
+  max_travel_distance_m: number;
+  total_demand: number;
+  plans: Record<NetworkObjective, NetworkPlan>;
+  frontier: FrontierPoint[];
+  evaluated_configurations: number;
+  additional_failure_solves: number;
+  solver_runtime_ms: number;
+}
+
+export type NetworkEvent = SolveEvent & { operation: "network" };
+export type AnalysisEvent = ResilienceEvent | ExpansionEvent | NetworkEvent;
 export type SolverEvent = (SolveEvent & { operation?: "solve" }) | AnalysisEvent;
-export type SolverResult = SolveResult | ResilienceResult | ExpansionResult;
+export type SolverResult = SolveResult | ResilienceResult | ExpansionResult | NetworkResult;

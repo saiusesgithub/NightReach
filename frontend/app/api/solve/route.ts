@@ -29,7 +29,9 @@ export async function POST(request: Request) {
       ? payload?.operation === operation && payload.normal && Array.isArray(payload.failures)
       : operation === "expansion"
         ? payload?.operation === operation && payload.normal && Array.isArray(payload.options)
-        : payload?.baseline && payload.optimized;
+        : operation === "network"
+          ? payload?.operation === operation && payload.plans?.coverage_first && Array.isArray(payload.frontier)
+          : payload?.baseline && payload.optimized;
     if (payload?.synthetic !== true || !matchesOperation) {
       return NextResponse.json({ error: "The solver returned an unexpected response." }, { status: 502 });
     }

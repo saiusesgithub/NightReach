@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, BedDouble, FlaskConical, Globe2, LoaderCircle, Map, MapPin, Radio, ShieldCheck, Snowflake } from "lucide-react";
+import { AlertTriangle, BedDouble, FlaskConical, GitCompareArrows, LoaderCircle, Map, MapPin, Radio, ShieldCheck, Snowflake } from "lucide-react";
 import { CityMap } from "./city-map";
 import { NetworkAnalysis } from "./network-analysis";
+import { NetworkDesign } from "./network-design";
 import { Comparison, Kpis, Method } from "./results";
 import { defaultDraft, ScenarioControls, toOverrides, type Draft } from "./scenario-controls";
 import { solveScenario } from "@/lib/solver-client";
@@ -18,6 +19,7 @@ interface CompletedRun {
 
 const views = [
   { id: "allocation", title: "Allocation", Icon: Map },
+  { id: "network", title: "Network design", Icon: GitCompareArrows },
   { id: "resilience", title: "Resilience", Icon: ShieldCheck },
   { id: "expansion", title: "Capacity expansion", Icon: BedDouble },
 ] as const;
@@ -78,9 +80,8 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
         <div className="topbar-inner">
           <div className="brand"><div className="brand-mark"><Snowflake size={23} strokeWidth={1.65} /></div><span>NightReach</span></div>
           <span className="top-divider" />
-          <span className="top-tagline">Make every additional bed count.</span>
+          <span className="top-tagline">Shelter planning</span>
           <div className="top-status">
-            <span className="top-scenario"><MapPin size={14} /> {scenario.name}</span>
             <span className={`connection ${error ? "offline" : busy ? "working" : ""}`} role="status">
               {busy ? <LoaderCircle size={14} className="animate-spin" /> : <span className="status-dot" />}
               {status}
@@ -90,20 +91,17 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
         </div>
       </header>
       <main className="workspace">
-        <section className="workspace-header" aria-labelledby="scenario-title">
-          <div>
-            <div className="workspace-kicker"><Globe2 size={14} /> WINTER SHELTER RESILIENCE ENGINE</div>
+        <div className="atlas-navigation">
+          <div className="atlas-location">
+            <MapPin size={15} aria-hidden="true" />
             <h1 id="scenario-title">{scenario.name}</h1>
           </div>
-          <div className="scenario-context">
-            <MapPin size={16} />
-            <span>{scenario.zones.length} demand zones <span className="context-dot">·</span> {scenario.shelters.length} shelter sites</span>
-          </div>
-        </section>
-        <nav aria-label="Planning views" className="planning-views">
-          {views.map(({ id, title, Icon }) => <button key={id} type="button" aria-pressed={view === id}
-            onClick={() => setView(id)}><Icon size={16} /> {title}</button>)}
-        </nav>
+          <nav aria-label="Planning views" className="planning-views">
+            {views.map(({ id, title, Icon }) => <button key={id} type="button" aria-pressed={view === id}
+              onClick={() => setView(id)}><Icon size={16} /> {title}</button>)}
+          </nav>
+          <span className="atlas-context">{scenario.zones.length} zones · {scenario.shelters.length} shelter sites</span>
+        </div>
         {view === "allocation" && <>
         <div className="metric-heading">
           <span><Radio size={14} /> {strategyName[strategy]} overview</span>
@@ -115,9 +113,12 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
           </span>
         </div>
         {error && <div className="error-banner" role="alert"><AlertTriangle size={17} /> <span>{error}</span></div>}
-        <Kpis plan={result?.[strategy]} budget={result?.budget} />
-        <div className="main-grid">
-          <CityMap scenario={scenario} plan={result?.[strategy]} strategy={strategy} onStrategy={setStrategy} stale={stale} />
+        <div className="atlas-grid allocation-atlas">
+          <div className="atlas-main" aria-busy={busy}>
+            <Kpis plan={result?.[strategy]} budget={result?.budget} />
+            <CityMap scenario={scenario} plan={result?.[strategy]} strategy={strategy} onStrategy={setStrategy}
+              stale={stale} maxTravelDistance={result?.max_travel_distance_m} />
+          </div>
           <ScenarioControls scenario={scenario} draft={draft} onChange={setDraft} busy={busy} pending={stale}
             valid={overrides !== null} onRun={() => { if (overrides) void run(overrides); }} onReset={reset}
             demandTarget={demandTarget} capacityTarget={capacityTarget}
@@ -126,6 +127,13 @@ export function Workspace({ scenario }: { scenario: Scenario }) {
         <Comparison result={result} stale={stale} />
         <Method result={result} stale={stale} />
         </>}
+        {view === "network" && <NetworkDesign key={`network:${completed?.input}`} scenario={scenario} base={result?.optimized}
+          overrides={completed?.overrides} pending={stale || busy} onBudget={(budget) => {
+            if (!overrides || stale || busy) return;
+            setDraft({ ...draft, budget: String(budget) });
+            setView("allocation");
+            void run({ ...overrides, budget });
+          }} />}
         <NetworkAnalysis key={completed?.input ?? "initial"} view={view} scenario={scenario}
           normal={result?.optimized} overrides={completed?.overrides} pending={stale} />
         <footer className="workspace-footer"><Snowflake size={14} /><span>NightReach</span><span>Fictional demand, facilities, and travel distances</span></footer>

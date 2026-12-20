@@ -60,27 +60,27 @@ function CityBackdrop() {
     <g aria-hidden="true" pointerEvents="none">
       <defs>
         <pattern id="street-blocks" width="110" height="86" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
-          <path d="M3 4H106V82H3Z M30 4V82 M70 4V82 M3 31H106 M3 62H106" fill="none" stroke="#33465a" strokeOpacity=".33" />
-          <path d="M9 10h15v14H9z M36 11h29v14H36z M76 10h23v15H76z M9 37h15v18H9z M36 38h28v16H36z M76 37h23v19H76z M10 68h14v9H10z M36 68h27v9H36z M76 68h22v9H76z" fill="#1d2d3e" fillOpacity=".49" />
+          <path d="M3 4H106V82H3Z M30 4V82 M70 4V82 M3 31H106 M3 62H106" fill="none" stroke="#778d86" strokeOpacity=".32" />
+          <path d="M9 10h15v14H9z M36 11h29v14H36z M76 10h23v15H76z M9 37h15v18H9z M36 38h28v16H36z M76 37h23v19H76z M10 68h14v9H10z M36 68h27v9H36z M76 68h22v9H76z" fill="#8fa59a" fillOpacity=".27" />
         </pattern>
-        <pattern id="coordinate-grid" width="47" height="46" patternUnits="userSpaceOnUse">
-          <path d="M47 0H0V46" fill="none" stroke="#55718b" strokeOpacity=".14" />
+        <pattern id="coordinate-grid" x={origin.x} y={origin.y} width="71.5" height="42" patternUnits="userSpaceOnUse">
+          <path d="M71.5 0H0V42" fill="none" stroke="#697f77" strokeOpacity=".26" strokeDasharray="2 4" />
         </pattern>
       </defs>
-      <rect width={width} height={height} fill="#111e2c" />
+      <rect width={width} height={height} fill="#e4ebe3" />
       <path d="M0 110C130 30 320 19 430 77l25 282C312 451 161 468 0 396ZM512 40C667-15 833 28 940 89v308c-153 67-304 81-430 13Z" fill="url(#street-blocks)" />
       <rect width={width} height={height} fill="url(#coordinate-grid)" />
-      <g fill="none" stroke="#3b5064" strokeOpacity=".63">
+      <g fill="none" stroke="#879e94" strokeOpacity=".68" strokeWidth="1.4">
         <path d="M0 158 146 98l131 20 171-33M0 296l127-46 125 17 194 54M0 415l152-30 156 19 140-22M132 0l15 98-20 152 25 135-6 75M322 0l-45 118-25 149 56 137 5 56" />
         <path d="m496 85 101-20 151 52 192-24M494 321l161-39 132 45 153-60M501 395l154-1 138 31 147-40M606 0l-9 65 58 217v112l17 66M780 0l-32 117 39 210 6 98-8 35" />
       </g>
-      <path d="M454-3c-13 54-1 105 2 145s-21 66-19 101 18 47 17 81-7 91-13 144h55c4-55 12-109 9-148s-19-58-17-80 20-67 17-102-17-92-8-141Z" fill="#0b2639" stroke="#1b4558" strokeWidth="2" />
-      <path d="M477 0c-10 67 8 105 4 151s-20 66-18 95 20 58 17 83-6 84-11 131" fill="none" stroke="#225063" strokeOpacity=".55" strokeDasharray="3 7" />
+      <path d="M454-3c-13 54-1 105 2 145s-21 66-19 101 18 47 17 81-7 91-13 144h55c4-55 12-109 9-148s-19-58-17-80 20-67 17-102-17-92-8-141Z" fill="#a9c7cb" stroke="#84aab0" strokeWidth="2" />
+      <path d="M477 0c-10 67 8 105 4 151s-20 66-18 95 20 58 17 83-6 84-11 131" fill="none" stroke="#52828d" strokeOpacity=".55" strokeDasharray="3 7" />
       {bridgeLevels.map((level) => {
         const { y } = projection({ x_m: 0, y_m: level });
-        return <g key={level} stroke="#6b7e8e">
-          <path d={`M 434 ${y} H 509`} strokeWidth="6" strokeOpacity=".32" />
-          <path d={`M 434 ${y} H 509`} strokeWidth="1" strokeDasharray="5 3" />
+        return <g key={level} stroke="#58747b">
+          <path d={`M 434 ${y} H 509`} strokeWidth="6" strokeOpacity=".34" />
+          <path d={`M 434 ${y} H 509`} strokeWidth="1.5" />
         </g>;
       })}
       <g className="map-geography">
@@ -92,6 +92,12 @@ function CityBackdrop() {
         <text x="0" y="-15" textAnchor="middle">N</text>
         <path d="M0-9 5 6 0 3-5 6Z" fill="currentColor" />
       </g>
+      <g className="map-coordinates">
+        {[-3000, -2000, -1000, 0, 1000, 2000, 3000].map((x_m) => {
+          const { x } = projection({ x_m, y_m: 0 });
+          return <g key={x_m}><path d={`M${x} 452v8`} /><text x={x} y="448" textAnchor="middle">{x_m / 1000} km</text></g>;
+        })}
+      </g>
     </g>
   );
 }
@@ -100,10 +106,11 @@ function matches(flow: Flow, selection: Selection) {
   return selection.kind === "zone" ? flow.zone_id === selection.id : flow.shelter_id === selection.id;
 }
 
-function MapInspector({ selection, plan, scenario, onClear }: {
+function MapInspector({ selection, plan, scenario, travelLimit, onClear }: {
   selection: Selection;
   plan: Plan;
   scenario: Scenario;
+  travelLimit: number;
   onClear: () => void;
 }) {
   const isZone = selection.kind === "zone";
@@ -112,6 +119,13 @@ function MapInspector({ selection, plan, scenario, onClear }: {
   const shelter = scenario.shelters.find((item) => item.id === selection.id);
   const flows = plan.flows.filter((flow) => matches(flow, selection)).sort((a, b) => b.people - a.people);
   const status = use?.closed ? "Closed" : use?.active ? (use.candidate ? "Activated candidate" : "Open existing shelter") : "Inactive candidate";
+  const connections = zone && isZone && zone.unmet_demand > 0 ? plan.shelter_utilization.map((site) => ({
+    ...site, distance: scenario.distances_m[zone.zone_id]?.[site.shelter_id] ?? null,
+  })) : [];
+  const reachable = connections.filter((site) => site.distance !== null && site.distance <= travelLimit);
+  const open = reachable.filter((site) => site.active);
+  const inactive = reachable.filter((site) => site.candidate && !site.active && !site.closed);
+  const inaccessible = connections.filter((site) => site.distance === null || site.distance > travelLimit);
 
   return (
     <section className="map-inspector" aria-label={`${nameFromId(selection.id)} details`}>
@@ -145,6 +159,17 @@ function MapInspector({ selection, plan, scenario, onClear }: {
           ))}
         </ul>
       ) : <p className="field-help">No assignments in this plan.</p>}
+      {connections.length > 0 && <details className="zone-evidence">
+        <summary>Model evidence <span>{open.length} accessible operating sites · {inaccessible.length} inaccessible links</span></summary>
+        <div>
+          {open.length > 0 ? <ul>{open.map((site) => <li key={site.shelter_id}>
+            {nameFromId(site.shelter_id)} <span>{formatDistance(site.distance)} · {number.format(site.allocated)} of {number.format(site.capacity)} beds assigned · {number.format(site.capacity - site.allocated)} unused</span>
+          </li>)}</ul> : <p>No operating shelters within {formatDistance(travelLimit)}.</p>}
+          <p><strong>Reachable inactive candidates</strong> · {inactive.length ? inactive.map((site) => nameFromId(site.shelter_id)).join(", ") : "None"}</p>
+          <p><strong>Inaccessible links</strong> · {inaccessible.length ? inaccessible.map((site) => `${nameFromId(site.shelter_id)} (${site.distance === null ? "no link" : formatDistance(site.distance)})`).join(", ") : "None"}</p>
+          <p>Bed figures describe the displayed network across all zones.</p>
+        </div>
+      </details>}
     </section>
   );
 }
@@ -159,13 +184,14 @@ interface StudyMap {
   affectedZones?: AffectedZone[];
 }
 
-export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: {
+export function CityMap({ scenario, plan, strategy, onStrategy, stale, study, maxTravelDistance }: {
   scenario: Scenario;
   plan?: Plan;
   strategy: Strategy;
   onStrategy: (strategy: Strategy) => void;
   stale: boolean;
   study?: StudyMap;
+  maxTravelDistance?: number;
 }) {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [hovered, setHovered] = useState<Selection | null>(null);
@@ -224,7 +250,7 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: 
                   const shelter = scenario.shelters.find((item) => item.id === flow.shelter_id);
                   if (!zone || !shelter) return null;
                   return <path key={`${flow.zone_id}-${flow.shelter_id}`} data-flow={`${flow.zone_id}/${flow.shelter_id}/${flow.people}`}
-                    d={flowPath(zone, shelter)} fill="none" stroke="#62e2c8"
+                    d={flowPath(zone, shelter)} fill="none" stroke="#1c776f"
                     strokeWidth={1 + Math.sqrt(flow.people) * 0.52}
                     strokeOpacity={focused ? (matches(flow, focused) ? 0.9 : 0.12) : 0.56}
                     strokeLinecap="round" />;
@@ -244,8 +270,8 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: 
               const zoneName = nameFromId(zone.id);
               const labelY = labelOffset[zone.id] ?? 0;
               const impact = study?.affectedZones?.find((item) => item.zone_id === zone.id);
-              const impactColor = impact && (impact.additional_unmet_demand > 0 ? "#ed8e8b"
-                : impact.additional_unmet_demand < 0 ? "#6de1c5" : "#ecc281");
+              const impactColor = impact && (impact.additional_unmet_demand > 0 ? "#ac373b"
+                : impact.additional_unmet_demand < 0 ? "#13766a" : "#9a5e18");
               return (
                 <g key={zone.id} className="map-point" transform={`translate(${x} ${y})`} tabIndex={0}
                   role="button" aria-label={`${zoneName} demand zone`}
@@ -255,10 +281,10 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: 
                   onKeyDown={(event) => keyInspect(event, point)}>
                   {impact && <circle data-affected-zone={zone.id} r={radius + 6} fill="none" stroke={impactColor}
                     strokeOpacity=".88" strokeWidth="1.7" strokeDasharray="3 2" />}
-                  <circle r={radius + 5} fill={unmet ? "#e88282" : "#6d9fcb"} fillOpacity={active ? 0.28 : unmet * 0.16} />
-                  <circle className="zone-body" r={radius} fill={unmet > 0.5 ? "#503038" : "#223f55"}
-                    stroke={active ? "#f1fbff" : "#729bc0"} strokeWidth={active ? 2 : 1.3} />
-                  {unmet > 0 && <circle r={radius} fill="none" stroke="#ed8e8b" strokeWidth="3"
+                  <circle r={radius + 5} fill={unmet ? "#ac373b" : "#456883"} fillOpacity={active ? 0.24 : unmet * 0.13} />
+                  <circle className="zone-body" r={radius} fill={unmet > 0.5 ? "#713942" : "#224a59"}
+                    stroke={active ? "#183036" : "#f2f7ed"} strokeWidth={active ? 2 : 1.5} />
+                  {unmet > 0 && <circle r={radius} fill="none" stroke="#f29c90" strokeWidth="3"
                     strokeDasharray={`${unmet * circumference} ${circumference}`} transform="rotate(-90)" />}
                   <text className="zone-number" textAnchor="middle" dy=".35em">{number.format(demand)}</text>
                   {(showLabels || active) && (
@@ -291,14 +317,14 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: 
                     <path d={`M0 0 ${anchor.x - x} ${anchor.y - y}`} stroke="currentColor" strokeOpacity=".48" pointerEvents="none" />}
                   <circle r="12" fill="transparent" />
                   {highlighted && <circle data-study-shelter={shelter.id} r="17" fill="none"
-                    stroke={study.shelterKind === "closure" ? "#ed8e8b" : "#6de1c5"}
+                    stroke={study.shelterKind === "closure" ? "#ac373b" : "#175f57"}
                     strokeWidth="2" strokeDasharray="4 2" />}
                   {active && <circle r="15" fill="none" stroke="currentColor" opacity=".45" />}
                   {shelter.candidate && !closed ?
                     <path className="marker-shape" d="M0-10 10 0 0 10-10 0Z" /> :
                     <rect className="marker-shape" x="-8" y="-8" width="16" height="16" rx="2.5" />}
                   {closed ? <path d="m-3-3 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.5" /> :
-                    <path d="M-3.5 0h7M0-3.5v7" stroke={activated ? "#092c2a" : "currentColor"} strokeWidth="1.4" />}
+                  <path d="M-3.5 0h7M0-3.5v7" stroke={activated ? "#fff" : "currentColor"} strokeWidth="1.4" />}
                 </g>
               );
             })}
@@ -329,7 +355,9 @@ export function CityMap({ scenario, plan, strategy, onStrategy, stale, study }: 
           {study.shelterKind === "closure" ? "Tested shelter" : "Placement site"}</span>}
       </div>
       {focused && plan ? (
-        <MapInspector selection={focused} plan={plan} scenario={scenario} onClear={() => { setHovered(null); setSelected(null); }} />
+        <MapInspector selection={focused} plan={plan} scenario={scenario}
+          travelLimit={maxTravelDistance ?? scenario.max_travel_distance_m}
+          onClear={() => { setHovered(null); setSelected(null); }} />
       ) : (
         <div className="map-instruction"><Crosshair size={14} /> Inspect a zone or shelter to see its assignments.</div>
       )}

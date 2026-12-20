@@ -124,6 +124,7 @@ function ResilienceView({ visible, scenario, normal, overrides, pending }: ViewP
       <div className="study-grid">
         <div className="study-main">
           <CityMap scenario={scenario} stale={pending} strategy={mapView} onStrategy={setMapView}
+            maxTravelDistance={overrides?.max_travel_distance_m}
             plan={mapView === "optimized" && closurePlan ? closurePlan : startingPlan}
             study={{ title: "Closure impact map", afterLabel: "Disrupted", ready: Boolean(selected),
               description: selected ? `${selected.shelter_name} failure scenario` : "Normal optimized network",
@@ -222,6 +223,7 @@ function ExpansionView({ visible, scenario, normal, overrides, pending }: ViewPr
       <div className="study-grid">
         <div className="study-main">
           <CityMap scenario={scenario} stale={pending} strategy={mapView} onStrategy={setMapView}
+            maxTravelDistance={overrides?.max_travel_distance_m}
             plan={mapView === "optimized" && expanded ? expanded : startingPlan}
             study={{ title: "Placement map", afterLabel: "With beds", ready: Boolean(selected),
               description: selected ? `${selected.shelter_name} · ${count(current?.additional_beds)} additional beds` : "Normal optimized network",
